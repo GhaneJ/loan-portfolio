@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-  "name": "22ff56a9b186502bbeb0",
+  "name": "72c2d1c9569b5c9e9e9f",
   "position": {
-    "x": 1226,
-    "y": 126,
-    "width": 338,
-    "height": 127,
-    "z": 5000,
-    "tabOrder": 5000
+    "x": 1330,
+    "y": 26,
+    "width": 230,
+    "height": 125,
+    "z": 2000,
+    "tabOrder": 2000
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "slicer",
     "drillFilterOtherVisuals": false,
     "visualContainerObjects": {
       "background": [
@@ -50,14 +50,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Accounts in snapshot'"
+                  "Value": "'Account ID'"
                 }
               }
             },
@@ -96,69 +96,31 @@
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Loan Balance"
+                      "Entity": "Loan Account"
                     }
                   },
-                  "Property": "Accounts in Balance Snapshot"
+                  "Property": "loan_account_id"
                 }
               },
-              "queryRef": "Loan Balance.Accounts in Balance Snapshot",
-              "nativeQueryRef": "Accounts in Balance Snapshot",
-              "displayName": "Accounts in Balance Snapshot"
+              "queryRef": "Loan Account.loan_account_id",
+              "nativeQueryRef": "Account ID",
+              "displayName": "Account ID"
             }
           ]
         }
       }
     },
     "objects": {
-      "labels": [
+      "data": [
         {
           "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#25343C'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
+            "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "35D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "'Dropdown'"
                 }
               }
             }

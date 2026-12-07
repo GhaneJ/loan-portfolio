@@ -4,8 +4,8 @@
   "position": {
     "x": 1110,
     "y": 26,
-    "width": 454,
-    "height": 85,
+    "width": 450,
+    "height": 125,
     "z": 1000,
     "tabOrder": 1000
   },
@@ -50,7 +50,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -106,8 +106,8 @@
                 }
               },
               "queryRef": "Loan Account.product",
-              "nativeQueryRef": "Product",
-              "displayName": "Product"
+              "nativeQueryRef": "Current product",
+              "displayName": "Current product"
             }
           ]
         }

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-  "name": "3abad4ffe0b3594e8647",
+  "name": "c3388c5d65f65d7a8edb",
   "position": {
-    "x": 1060,
-    "y": 357,
-    "width": 504,
-    "height": 100,
-    "z": 6000,
-    "tabOrder": 6000
+    "x": 40,
+    "y": 24,
+    "width": 840,
+    "height": 106,
+    "z": 0,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -66,7 +66,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "History begins when the pipeline first observes an account. No simulated changes are included.",
+                    "value": "Account history",
+                    "textStyle": {
+                      "fontFamily": "Georgia",
+                      "fontSize": "30pt",
+                      "fontWeight": "normal",
+                      "color": "#25343C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Observed versions and their validity intervals",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",

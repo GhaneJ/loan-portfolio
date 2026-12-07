@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "9d82e9f382eb55c3a36f",
   "position": {
-    "x": 36,
-    "y": 18,
-    "width": 990,
-    "height": 95,
+    "x": 40,
+    "y": 24,
+    "width": 1000,
+    "height": 106,
     "z": 0,
     "tabOrder": 0
   },
@@ -79,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Balance snapshots and account coverage",
+                    "value": "Latest available balance and supplied account population",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",

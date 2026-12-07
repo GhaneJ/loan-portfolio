@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "b93e8581a7f053868331",
   "position": {
-    "x": 36,
-    "y": 18,
-    "width": 990,
-    "height": 95,
+    "x": 40,
+    "y": 24,
+    "width": 840,
+    "height": 106,
     "z": 0,
     "tabOrder": 0
   },
@@ -79,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Recorded openings, cancellations and observed account versions",
+                    "value": "Recorded openings and cancellations",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",

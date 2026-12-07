@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "8fdcecd4af5d5c159bee",
   "position": {
-    "x": 36,
-    "y": 670,
-    "width": 1528,
-    "height": 185,
-    "z": 8000,
-    "tabOrder": 8000
+    "x": 40,
+    "y": 340,
+    "width": 1520,
+    "height": 525,
+    "z": 6000,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "tableEx",
@@ -57,7 +57,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observed versions'"
+                  "Value": "'Observed account versions'"
                 }
               }
             },
@@ -187,6 +187,21 @@
           ]
         }
       }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

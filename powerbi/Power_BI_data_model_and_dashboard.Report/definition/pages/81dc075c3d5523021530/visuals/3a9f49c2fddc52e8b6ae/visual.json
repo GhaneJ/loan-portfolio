@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "3a9f49c2fddc52e8b6ae",
   "position": {
-    "x": 1050,
+    "x": 900,
     "y": 26,
-    "width": 340,
-    "height": 85,
+    "width": 415,
+    "height": 125,
     "z": 1000,
     "tabOrder": 1000
   },
@@ -50,7 +50,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -106,8 +106,8 @@
                 }
               },
               "queryRef": "Loan Account.product",
-              "nativeQueryRef": "Product",
-              "displayName": "Product"
+              "nativeQueryRef": "Current product",
+              "displayName": "Current product"
             }
           ]
         }

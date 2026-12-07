@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-  "name": "e44889a435895787a320",
+  "name": "dbdcc70156745a819282",
   "position": {
-    "x": 1060,
-    "y": 130,
-    "width": 504,
-    "height": 102,
-    "z": 4000,
-    "tabOrder": 4000
+    "x": 975,
+    "y": 340,
+    "width": 585,
+    "height": 445,
+    "z": 7000,
+    "tabOrder": 7000
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "tableEx",
     "drillFilterOtherVisuals": false,
     "visualContainerObjects": {
       "background": [
@@ -57,7 +57,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recorded versions'"
+                  "Value": "'Transaction types'"
                 }
               }
             },
@@ -96,69 +96,79 @@
           "projections": [
             {
               "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Transaction"
+                    }
+                  },
+                  "Property": "transaction_type_id"
+                }
+              },
+              "queryRef": "Loan Transaction.transaction_type_id",
+              "nativeQueryRef": "Type ID",
+              "displayName": "Type ID"
+            },
+            {
+              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Loan Account History"
+                      "Entity": "Loan Transaction"
                     }
                   },
-                  "Property": "Account Versions"
+                  "Property": "Loan Transactions"
                 }
               },
-              "queryRef": "Loan Account History.Account Versions",
-              "nativeQueryRef": "Account Versions",
-              "displayName": "Account Versions"
+              "queryRef": "Loan Transaction.Loan Transactions",
+              "nativeQueryRef": "Transactions",
+              "displayName": "Transactions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Transaction"
+                    }
+                  },
+                  "Property": "Transaction Amount SEK"
+                }
+              },
+              "queryRef": "Loan Transaction.Transaction Amount SEK",
+              "nativeQueryRef": "Net (SEK)",
+              "displayName": "Net (SEK)"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Loan Transaction"
+                  }
+                },
+                "Property": "Loan Transactions"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
-      "labels": [
+      "grid": [
         {
           "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#25343C'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
+            "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "32D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "3L"
                 }
               }
             }

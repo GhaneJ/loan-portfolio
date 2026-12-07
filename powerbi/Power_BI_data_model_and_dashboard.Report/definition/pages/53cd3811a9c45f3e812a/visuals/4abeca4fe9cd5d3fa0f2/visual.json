@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-  "name": "ebf1edc7786156a1ac2e",
+  "name": "4abeca4fe9cd5d3fa0f2",
   "position": {
-    "x": 1060,
-    "y": 245,
-    "width": 504,
-    "height": 102,
-    "z": 5000,
-    "tabOrder": 5000
+    "x": 900,
+    "y": 26,
+    "width": 415,
+    "height": 125,
+    "z": 1000,
+    "tabOrder": 1000
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "slicer",
     "drillFilterOtherVisuals": false,
     "visualContainerObjects": {
       "background": [
@@ -50,14 +50,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Closed historical versions'"
+                  "Value": "'Current product'"
                 }
               }
             },
@@ -96,69 +96,31 @@
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Loan Account History"
+                      "Entity": "Loan Account"
                     }
                   },
-                  "Property": "Historical Versions"
+                  "Property": "product"
                 }
               },
-              "queryRef": "Loan Account History.Historical Versions",
-              "nativeQueryRef": "Historical Versions",
-              "displayName": "Historical Versions"
+              "queryRef": "Loan Account.product",
+              "nativeQueryRef": "Current product",
+              "displayName": "Current product"
             }
           ]
         }
       }
     },
     "objects": {
-      "labels": [
+      "data": [
         {
           "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#25343C'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
+            "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "32D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "'Dropdown'"
                 }
               }
             }

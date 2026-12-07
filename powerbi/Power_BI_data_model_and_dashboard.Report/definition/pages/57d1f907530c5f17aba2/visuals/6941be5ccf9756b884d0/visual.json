@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "6941be5ccf9756b884d0",
   "position": {
-    "x": 36,
-    "y": 630,
-    "width": 1120,
-    "height": 225,
-    "z": 8000,
-    "tabOrder": 8000
+    "x": 40,
+    "y": 490,
+    "width": 1520,
+    "height": 300,
+    "z": 3000,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "tableEx",
@@ -57,7 +57,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Activity by current product'"
+                  "Value": "'Transactions across all supplied dates'"
                 }
               }
             },
@@ -157,6 +157,21 @@
           ]
         }
       }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "5L"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

@@ -135,7 +135,7 @@ table 'Loan Account'
 
 	column open_date
 		dataType: dateTime
-		formatString: Long Date
+		formatString: yyyy-mm-dd
 		lineageTag: 08a769a9-41f2-4a4c-a608-02ba50dc19a7
 		summarizeBy: none
 		sourceColumn: open_date
@@ -155,7 +155,7 @@ table 'Loan Account'
 
 	column cancelled_date
 		dataType: dateTime
-		formatString: Long Date
+		formatString: yyyy-mm-dd
 		lineageTag: f5055dbf-7929-4e36-ab36-19dfee9a8ce9
 		summarizeBy: none
 		sourceColumn: cancelled_date

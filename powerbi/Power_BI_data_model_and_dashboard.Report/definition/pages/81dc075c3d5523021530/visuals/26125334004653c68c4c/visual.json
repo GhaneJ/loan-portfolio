@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "26125334004653c68c4c",
   "position": {
-    "x": 36,
-    "y": 262,
-    "width": 958,
-    "height": 352,
+    "x": 40,
+    "y": 340,
+    "width": 910,
+    "height": 445,
     "z": 6000,
     "tabOrder": 6000
   },
@@ -83,6 +83,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

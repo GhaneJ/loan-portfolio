@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "575d63b202c65c9aa760",
   "position": {
-    "x": 36,
-    "y": 270,
-    "width": 1528,
-    "height": 337,
-    "z": 6000,
-    "tabOrder": 6000
+    "x": 40,
+    "y": 340,
+    "width": 1520,
+    "height": 445,
+    "z": 5000,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -57,7 +57,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Latest monthly balance · SEK'"
+                  "Value": "'Latest available balance by month · SEK'"
                 }
               }
             },
@@ -83,6 +83,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "c7ea284494d85a9da086",
   "position": {
-    "x": 1180,
-    "y": 632,
-    "width": 384,
-    "height": 215,
-    "z": 9000,
-    "tabOrder": 9000
+    "x": 40,
+    "y": 806,
+    "width": 1520,
+    "height": 65,
+    "z": 8000,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "textbox",
@@ -66,7 +66,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Select a month or type to inspect the related activity.",
+                    "value": "Select a month or a transaction type to filter the results. Net retains the original signs; absolute volume ignores direction.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -79,46 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "fontWeight": "normal",
-                      "color": "#57666D"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Net retains the original signs; volume adds absolute amounts.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "fontWeight": "normal",
-                      "color": "#57666D"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "fontWeight": "normal",
-                      "color": "#57666D"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Type descriptions were not supplied.",
+                    "value": "The source provides transaction type IDs, not descriptions.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",

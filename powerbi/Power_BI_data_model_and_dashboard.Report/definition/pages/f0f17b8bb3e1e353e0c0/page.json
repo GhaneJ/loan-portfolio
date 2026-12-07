@@ -51,16 +51,6 @@
       "source": "575d63b202c65c9aa760",
       "target": "db241262ef4256a29439",
       "type": "DataFilter"
-    },
-    {
-      "source": "575d63b202c65c9aa760",
-      "target": "22ff56a9b186502bbeb0",
-      "type": "DataFilter"
-    },
-    {
-      "source": "575d63b202c65c9aa760",
-      "target": "4bee8e6a6f5f5dd1b531",
-      "type": "DataFilter"
     }
   ]
 }

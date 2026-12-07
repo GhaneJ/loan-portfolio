@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-  "name": "4bee8e6a6f5f5dd1b531",
+  "name": "cf6b3ff39de059dd8937",
   "position": {
-    "x": 36,
-    "y": 620,
-    "width": 1120,
-    "height": 236,
-    "z": 7000,
-    "tabOrder": 7000
+    "x": 1110,
+    "y": 26,
+    "width": 450,
+    "height": 125,
+    "z": 1000,
+    "tabOrder": 1000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "slicer",
     "drillFilterOtherVisuals": false,
     "visualContainerObjects": {
       "background": [
@@ -50,14 +50,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Balance and account coverage by current product'"
+                  "Value": "'Current product'"
                 }
               }
             },
@@ -108,55 +108,25 @@
               "queryRef": "Loan Account.product",
               "nativeQueryRef": "Current product",
               "displayName": "Current product"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Loan Account"
-                    }
-                  },
-                  "Property": "Loan Accounts"
-                }
-              },
-              "queryRef": "Loan Account.Loan Accounts",
-              "nativeQueryRef": "Accounts",
-              "displayName": "Accounts"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Loan Balance"
-                    }
-                  },
-                  "Property": "Accounts in Balance Snapshot"
-                }
-              },
-              "queryRef": "Loan Balance.Accounts in Balance Snapshot",
-              "nativeQueryRef": "In snapshot",
-              "displayName": "In snapshot"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Loan Balance"
-                    }
-                  },
-                  "Property": "Loan Balance SEK"
-                }
-              },
-              "queryRef": "Loan Balance.Loan Balance SEK",
-              "nativeQueryRef": "Balance (SEK)",
-              "displayName": "Balance (SEK)"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
