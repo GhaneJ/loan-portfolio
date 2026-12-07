@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "6941be5ccf9756b884d0",
+  "position": {
+    "x": 36,
+    "y": 630,
+    "width": 1120,
+    "height": 225,
+    "z": 8000,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": false,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FAF9F6'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Activity by current product'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#25343C'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Account"
+                    }
+                  },
+                  "Property": "product"
+                }
+              },
+              "queryRef": "Loan Account.product",
+              "nativeQueryRef": "Current product",
+              "displayName": "Current product"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Transaction"
+                    }
+                  },
+                  "Property": "Loan Transactions"
+                }
+              },
+              "queryRef": "Loan Transaction.Loan Transactions",
+              "nativeQueryRef": "Transactions",
+              "displayName": "Transactions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Transaction"
+                    }
+                  },
+                  "Property": "Transaction Amount SEK"
+                }
+              },
+              "queryRef": "Loan Transaction.Transaction Amount SEK",
+              "nativeQueryRef": "Net (SEK)",
+              "displayName": "Net (SEK)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Transaction"
+                    }
+                  },
+                  "Property": "Transaction Volume SEK"
+                }
+              },
+              "queryRef": "Loan Transaction.Transaction Volume SEK",
+              "nativeQueryRef": "Volume (SEK)",
+              "displayName": "Volume (SEK)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -19,6 +19,17 @@ table 'Loan Account'
 		formatString: 0
 		lineageTag: 4c20ac03-db89-4563-bfc9-abba50cbc113
 
+	measure 'Accounts Cancelled' =
+			CALCULATE(
+			    [Loan Accounts],
+			    TREATAS(
+			        VALUES('Date'[date_key]),
+			        'Loan Account'[cancelled_date_id]
+			    )
+			)
+		formatString: #,0
+		lineageTag: 9ea6d6ee-30b1-48f5-8ac2-8b2f826219e0
+
 	column loan_account_id
 		dataType: int64
 		formatString: 0

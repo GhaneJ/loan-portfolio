@@ -1,0 +1,192 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "8fdcecd4af5d5c159bee",
+  "position": {
+    "x": 36,
+    "y": 670,
+    "width": 1528,
+    "height": 185,
+    "z": 8000,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": false,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FAF9F6'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Observed versions'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#25343C'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Account History"
+                    }
+                  },
+                  "Property": "loan_account_id"
+                }
+              },
+              "queryRef": "Loan Account History.loan_account_id",
+              "nativeQueryRef": "Account ID",
+              "displayName": "Account ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Account History"
+                    }
+                  },
+                  "Property": "product"
+                }
+              },
+              "queryRef": "Loan Account History.product",
+              "nativeQueryRef": "Recorded product",
+              "displayName": "Recorded product"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Account History"
+                    }
+                  },
+                  "Property": "current_invoice_fee"
+                }
+              },
+              "queryRef": "Loan Account History.current_invoice_fee",
+              "nativeQueryRef": "Invoice fee (account currency)",
+              "displayName": "Invoice fee (account currency)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Account History"
+                    }
+                  },
+                  "Property": "valid_from"
+                }
+              },
+              "queryRef": "Loan Account History.valid_from",
+              "nativeQueryRef": "Observed from",
+              "displayName": "Observed from"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Account History"
+                    }
+                  },
+                  "Property": "valid_to"
+                }
+              },
+              "queryRef": "Loan Account History.valid_to",
+              "nativeQueryRef": "Observed until",
+              "displayName": "Observed until"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loan Account History"
+                    }
+                  },
+                  "Property": "is_current"
+                }
+              },
+              "queryRef": "Loan Account History.is_current",
+              "nativeQueryRef": "Current version",
+              "displayName": "Current version"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

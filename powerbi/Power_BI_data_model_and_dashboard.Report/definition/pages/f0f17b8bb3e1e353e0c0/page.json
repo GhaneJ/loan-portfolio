@@ -1,10 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "f0f17b8bb3e1e353e0c0",
-  "displayName": "01 | Portfolio overview",
+  "displayName": "Portfolio",
   "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920,
+  "height": 900,
+  "width": 1600,
   "objects": {
     "background": [
       {
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F1F5F9'"
+                    "Value": "'#FAF9F6'"
                   }
                 }
               }
@@ -33,24 +33,34 @@
   },
   "visualInteractions": [
     {
-      "source": "e6447063bbf4671a825f",
-      "target": "2d83e914936244fc0e5c",
+      "source": "575d63b202c65c9aa760",
+      "target": "d469a498e08c53fe9019",
       "type": "NoFilter"
     },
     {
-      "source": "e6447063bbf4671a825f",
-      "target": "567de25e3d16bd5feb42",
+      "source": "575d63b202c65c9aa760",
+      "target": "56a210a2c6d7557a92b7",
       "type": "NoFilter"
     },
     {
-      "source": "e6447063bbf4671a825f",
-      "target": "40899956abd01d6130ce",
-      "type": "NoFilter"
+      "source": "575d63b202c65c9aa760",
+      "target": "8f6ab710dbbc537a8588",
+      "type": "DataFilter"
     },
     {
-      "source": "e6447063bbf4671a825f",
-      "target": "cece9681a5d72046b65d",
-      "type": "NoFilter"
+      "source": "575d63b202c65c9aa760",
+      "target": "db241262ef4256a29439",
+      "type": "DataFilter"
+    },
+    {
+      "source": "575d63b202c65c9aa760",
+      "target": "22ff56a9b186502bbeb0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "575d63b202c65c9aa760",
+      "target": "4bee8e6a6f5f5dd1b531",
+      "type": "DataFilter"
     }
   ]
 }

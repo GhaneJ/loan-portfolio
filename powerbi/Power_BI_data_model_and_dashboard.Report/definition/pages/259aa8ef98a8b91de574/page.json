@@ -1,10 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "259aa8ef98a8b91de574",
-  "displayName": "03 | Accounts & history",
+  "displayName": "Accounts & history",
   "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920,
+  "height": 900,
+  "width": 1600,
   "objects": {
     "background": [
       {
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F1F5F9'"
+                    "Value": "'#FAF9F6'"
                   }
                 }
               }
@@ -30,5 +30,37 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "213983cb24c85e9bbceb",
+      "target": "ec7e0882db395fc8ae85",
+      "type": "NoFilter"
+    },
+    {
+      "source": "213983cb24c85e9bbceb",
+      "target": "0e389d56c12b5689b9dc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "213983cb24c85e9bbceb",
+      "target": "e44889a435895787a320",
+      "type": "NoFilter"
+    },
+    {
+      "source": "213983cb24c85e9bbceb",
+      "target": "ebf1edc7786156a1ac2e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "213983cb24c85e9bbceb",
+      "target": "84fdaf116fbb5e16a584",
+      "type": "NoFilter"
+    },
+    {
+      "source": "213983cb24c85e9bbceb",
+      "target": "8fdcecd4af5d5c159bee",
+      "type": "NoFilter"
+    }
+  ]
 }

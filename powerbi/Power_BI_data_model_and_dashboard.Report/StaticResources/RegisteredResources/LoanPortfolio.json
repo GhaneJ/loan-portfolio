@@ -1,34 +1,34 @@
 {
-  "name": "Loan Portfolio | Nordic Finance",
+  "name": "Loan portfolio — financial review",
   "dataColors": [
-    "#0F766E",
-    "#294B65",
-    "#C08457",
-    "#64748B",
-    "#86B5AF",
-    "#A44F55"
+    "#36647B",
+    "#B07D43",
+    "#718D90",
+    "#916C65",
+    "#A5A9A1",
+    "#445C69"
   ],
-  "background": "#F1F5F9",
-  "foreground": "#142B42",
-  "tableAccent": "#0F766E",
-  "good": "#0F766E",
-  "neutral": "#B77939",
-  "bad": "#A44F55",
+  "background": "#FAF9F6",
+  "foreground": "#25343C",
+  "tableAccent": "#36647B",
+  "good": "#36647B",
+  "neutral": "#B07D43",
+  "bad": "#9A524A",
   "textClasses": {
     "title": {
-      "fontFace": "Segoe UI Semibold",
-      "fontSize": 16,
-      "color": "#142B42"
+      "fontFace": "Segoe UI",
+      "fontSize": 15,
+      "color": "#25343C"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 13,
-      "color": "#475569"
+      "color": "#57666D"
     },
     "callout": {
-      "fontFace": "Segoe UI Semibold",
-      "fontSize": 33,
-      "color": "#142B42"
+      "fontFace": "Segoe UI",
+      "fontSize": 32,
+      "color": "#25343C"
     }
   }
 }

@@ -1,10 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "81dc075c3d5523021530",
-  "displayName": "02 | Transaction analysis",
+  "displayName": "Transactions",
   "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920,
+  "height": 900,
+  "width": 1600,
   "objects": {
     "background": [
       {
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F1F5F9'"
+                    "Value": "'#FAF9F6'"
                   }
                 }
               }
@@ -30,5 +30,47 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "26125334004653c68c4c",
+      "target": "3604966f37435d5990d3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "26125334004653c68c4c",
+      "target": "dd5b324176a757ee9441",
+      "type": "DataFilter"
+    },
+    {
+      "source": "26125334004653c68c4c",
+      "target": "122439cdf44f5b1aa9ba",
+      "type": "DataFilter"
+    },
+    {
+      "source": "26125334004653c68c4c",
+      "target": "6941be5ccf9756b884d0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6415ad4fbed85399adc5",
+      "target": "3604966f37435d5990d3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6415ad4fbed85399adc5",
+      "target": "dd5b324176a757ee9441",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6415ad4fbed85399adc5",
+      "target": "122439cdf44f5b1aa9ba",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6415ad4fbed85399adc5",
+      "target": "6941be5ccf9756b884d0",
+      "type": "DataFilter"
+    }
+  ]
 }
