@@ -1,0 +1,266 @@
+table 'Loan Transaction'
+	lineageTag: 5cc47028-8fbf-498f-80f2-ab15141ca82e
+
+	measure 'Loan Transactions' =
+			
+			COUNTROWS('Loan Transaction')
+		formatString: 0
+		lineageTag: c555e2a1-efb5-411d-a0ad-f831de502f02
+
+	measure 'Transaction Amount SEK' =
+			
+			SUM('Loan Transaction'[transaction_amount_sek])
+		formatString: #,0.00
+		lineageTag: ebdb16f2-191d-4332-9b89-da977de9126a
+
+	measure 'Transaction Volume SEK' =
+			
+			SUMX(
+			    'Loan Transaction',
+			    ABS('Loan Transaction'[transaction_amount_sek])
+			)
+		formatString: #,0.00
+		lineageTag: 1e1aba06-f898-4141-ad34-d2c2f4f278a0
+
+	column loan_account_transaction_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 52ee69d0-2d4b-4bb5-839a-7b9c44c73d75
+		summarizeBy: none
+		sourceColumn: loan_account_transaction_id
+
+		annotation SummarizationSetBy = User
+
+	column source_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c1fab47f-b108-4dae-bda9-644e554376c3
+		summarizeBy: none
+		sourceColumn: source_id
+
+		annotation SummarizationSetBy = User
+
+	column transaction_date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 81024d22-43c2-4e50-92bd-afaf5b7cec65
+		summarizeBy: none
+		sourceColumn: transaction_date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 21d56be4-f96a-4c56-b217-4776c43e32ec
+		summarizeBy: none
+		sourceColumn: value_date_id
+
+		annotation SummarizationSetBy = User
+
+	column entry_date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 12d5e4c0-d0ea-4d7c-88d7-d76443a0d3f9
+		summarizeBy: none
+		sourceColumn: entry_date_id
+
+		annotation SummarizationSetBy = User
+
+	column loan_account_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e7589b9-d86c-4019-a60e-c4dcc3c75a9e
+		summarizeBy: none
+		sourceColumn: loan_account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 63d8efa0-14b0-4237-bf2c-966a804a3467
+		summarizeBy: none
+		sourceColumn: transaction_type_id
+
+		annotation SummarizationSetBy = User
+
+	column transaction_status
+		dataType: string
+		lineageTag: 9925543e-675b-43b6-a1aa-2d537ebfba67
+		summarizeBy: none
+		sourceColumn: transaction_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column rectify_status
+		dataType: string
+		lineageTag: 097f4ed4-7712-4483-96c7-e4c31505e28a
+		summarizeBy: none
+		sourceColumn: rectify_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_currency_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ae712c3-9c95-48bd-9c4f-13d67b2fa339
+		summarizeBy: none
+		sourceColumn: transaction_currency_id
+
+		annotation SummarizationSetBy = User
+
+	column transaction_amount
+		dataType: double
+		lineageTag: a438ea6d-1151-46d0-84ac-55de41665d31
+		summarizeBy: sum
+		sourceColumn: transaction_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transaction_amount_sek
+		dataType: double
+		lineageTag: 3e235784-80d0-41e2-a553-1a2e779c2cc9
+		summarizeBy: sum
+		sourceColumn: transaction_amount_sek
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column counterpart_clearing_number
+		dataType: string
+		lineageTag: 2d6fce6f-e1ef-4e6b-914b-dc3f4f1111e1
+		summarizeBy: none
+		sourceColumn: counterpart_clearing_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column counterpart_bic
+		dataType: string
+		lineageTag: a2260d2b-8d76-494d-8ed9-3ef09df1a14f
+		summarizeBy: none
+		sourceColumn: counterpart_bic
+
+		annotation SummarizationSetBy = Automatic
+
+	column counterpart_iban
+		dataType: string
+		lineageTag: a4f2b182-5d1f-42de-8b4f-f44c7b7c7898
+		summarizeBy: none
+		sourceColumn: counterpart_iban
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_reference
+		dataType: string
+		lineageTag: 39e863d0-ec50-4547-abf5-fa561c6dc4db
+		summarizeBy: none
+		sourceColumn: transaction_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_rate_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 42c3942b-9223-4eaf-afce-8643e60aab31
+		summarizeBy: none
+		sourceColumn: exchange_rate_id
+
+		annotation SummarizationSetBy = User
+
+	column transaction_text
+		dataType: string
+		lineageTag: 950be27f-252a-4b23-9341-1477af40b986
+		summarizeBy: none
+		sourceColumn: transaction_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_servicer_reference
+		dataType: string
+		lineageTag: a9bbb6ed-28fc-42bb-940e-18ddd4bbc896
+		summarizeBy: none
+		sourceColumn: account_servicer_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column counterpart_id
+		dataType: string
+		lineageTag: 569eeff7-7fb1-49a4-995b-86fb327beac6
+		summarizeBy: none
+		sourceColumn: counterpart_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column counterpart_account_number
+		dataType: string
+		lineageTag: 303e119d-dfcd-4626-8c13-cf01a327576c
+		summarizeBy: none
+		sourceColumn: counterpart_account_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column counterpart_bank_name
+		dataType: string
+		lineageTag: 684c3664-5c83-4705-b433-169c8efbfbb2
+		summarizeBy: none
+		sourceColumn: counterpart_bank_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_date_time
+		dataType: string
+		lineageTag: adf1c830-354e-4b53-a236-d7973a9d5d1c
+		summarizeBy: none
+		sourceColumn: transaction_date_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_direct_debit
+		dataType: string
+		lineageTag: f6d7a42e-6105-47f5-b27b-c7f93ac40b70
+		summarizeBy: none
+		sourceColumn: is_direct_debit
+
+		annotation SummarizationSetBy = Automatic
+
+	column gl_account
+		dataType: string
+		lineageTag: bf09093d-11c4-4a13-8332-343a890f264c
+		summarizeBy: none
+		sourceColumn: gl_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name
+		dataType: string
+		lineageTag: a60694a6-3a35-4c64-b2c8-bb6c06fd1d4f
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoice_id
+		dataType: string
+		lineageTag: b045a559-f4b8-4a7b-913c-e4a6343017f8
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Loan Transaction' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "loan_portfolio"),
+				    analytics_fct_loan_transaction = Source{[Schema="analytics",Item="fct_loan_transaction"]}[Data]
+				in
+				    analytics_fct_loan_transaction
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

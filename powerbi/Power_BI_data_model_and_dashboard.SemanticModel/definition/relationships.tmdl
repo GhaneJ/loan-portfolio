@@ -1,0 +1,20 @@
+relationship 5c58a8bf-cd9b-a997-c1a4-65b71c2f57df
+	fromColumn: 'Loan Balance'.balance_date_id
+	toColumn: Date.date_key
+
+relationship 719f0b28-d543-2d62-0a7c-1b0a4addc372
+	fromColumn: 'Loan Transaction'.transaction_date_id
+	toColumn: Date.date_key
+
+relationship 9f8a05ab-ddd4-53a4-4bc3-9251c52a0db4
+	fromColumn: 'Loan Balance'.loan_account_id
+	toColumn: 'Loan Account'.loan_account_id
+
+relationship 06e9cf16-aa26-27a5-0ad6-3d4344e908b0
+	fromColumn: 'Loan Transaction'.loan_account_id
+	toColumn: 'Loan Account'.loan_account_id
+
+relationship 7c53edae-18f5-bb7e-f5b0-426e469a3d0c
+	fromColumn: 'Loan Account History'.loan_account_id
+	toColumn: 'Loan Account'.loan_account_id
+

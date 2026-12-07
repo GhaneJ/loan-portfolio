@@ -1,0 +1,83 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 412.39999389648438
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.334119080641,
+            "y": 343.76899042206821
+          },
+          "nodeIndex": "Date",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 204.01607653610768
+          },
+          "nodeIndex": "Loan Account",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 360.19574583757628,
+            "y": 206.33664784425827
+          },
+          "nodeIndex": "Loan Account History",
+          "nodeLineageTag": "c9db13a0-aadd-4b22-8d6b-cf98c64a1e8d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 618.334119080641,
+            "y": -50
+          },
+          "nodeIndex": "Loan Balance",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 439.69571650466838,
+            "y": 633.53798084413643
+          },
+          "nodeIndex": "Loan Transaction",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

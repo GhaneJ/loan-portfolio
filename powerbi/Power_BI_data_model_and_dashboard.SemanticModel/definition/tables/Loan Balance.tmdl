@@ -1,0 +1,219 @@
+table 'Loan Balance'
+	lineageTag: b037f58c-7448-437c-a857-c2989a26fea9
+
+	measure 'Latest Balance Date Key' =
+			
+			CALCULATE(
+			    MAX('Loan Balance'[balance_date_id]),
+			    REMOVEFILTERS('Loan Account')
+			)
+		formatString: 0
+		lineageTag: 5e75cd71-654e-4ab3-9bce-6d9a6095fa09
+
+	measure 'Loan Balance SEK' =
+			
+			VAR LatestDate = [Latest Balance Date Key]
+			RETURN
+			    CALCULATE(
+			        SUM('Loan Balance'[balance_sek]),
+			        KEEPFILTERS(
+			            'Loan Balance'[balance_date_id] = LatestDate
+			        )
+			    )
+		formatString: #,0.00
+		lineageTag: f4b9afd0-3500-4677-a1af-129aeaf473e4
+
+	measure 'Balance Reporting Date' =
+			
+			VAR DateKey = [Latest Balance Date Key]
+			RETURN
+			    IF(
+			        NOT ISBLANK(DateKey),
+			        DATE(
+			            INT(DateKey / 10000),
+			            MOD(INT(DateKey / 100), 100),
+			            MOD(DateKey, 100)
+			        )
+			    )
+		formatString: yyyy-mm-dd
+		lineageTag: 9d6bc0b3-84e7-4844-8760-3d73f8c02e5c
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Accounts in Balance Snapshot' =
+			
+			VAR LatestDate = [Latest Balance Date Key]
+			RETURN
+			    CALCULATE(
+			        DISTINCTCOUNT('Loan Balance'[loan_account_id]),
+			        KEEPFILTERS(
+			            'Loan Balance'[balance_date_id] = LatestDate
+			        )
+			    )
+		formatString: 0
+		lineageTag: 9a140947-d337-4e78-9fdf-dadd9f407ffa
+
+	column loan_account_balance_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bdc531e9-446f-4a2a-892e-e1ef26412203
+		summarizeBy: none
+		sourceColumn: loan_account_balance_id
+
+		annotation SummarizationSetBy = User
+
+	column source_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 074bbbb4-c668-4353-821a-dd634ce25371
+		summarizeBy: none
+		sourceColumn: source_id
+
+		annotation SummarizationSetBy = User
+
+	column balance_date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bca00d65-4e83-4183-9acd-3efd2e5c56be
+		summarizeBy: none
+		sourceColumn: balance_date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column loan_account_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 95264502-30e1-47ed-873d-02a123693cd8
+		summarizeBy: none
+		sourceColumn: loan_account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e1b8b989-6eb2-4d97-a6e0-c99d359cb445
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column account_currency_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cce42a80-4d0a-49af-a563-c993fa29e5b9
+		summarizeBy: none
+		sourceColumn: account_currency_id
+
+		annotation SummarizationSetBy = User
+
+	column account_status_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ac28bac-ad59-4d0b-9937-4e910d6673b4
+		summarizeBy: none
+		sourceColumn: account_status_id
+
+		annotation SummarizationSetBy = User
+
+	column num_of_transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: 29c5ae15-dc2d-4791-aac4-b5170adfbee1
+		summarizeBy: sum
+		sourceColumn: num_of_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_transaction_amount
+		dataType: double
+		lineageTag: 526d785d-a150-4f2d-b0cb-65b437e78d2c
+		summarizeBy: sum
+		sourceColumn: net_transaction_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_transaction_amount_sek
+		dataType: double
+		lineageTag: 9c315f48-0c0e-4791-a763-29139913b76b
+		summarizeBy: sum
+		sourceColumn: net_transaction_amount_sek
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accrued_interest
+		dataType: double
+		lineageTag: 0b7440f4-8c19-4ad0-beee-fc55a18d9996
+		summarizeBy: sum
+		sourceColumn: accrued_interest
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accrued_interest_sek
+		dataType: double
+		lineageTag: 841d3348-cd77-40d1-aac5-dd02be16438c
+		summarizeBy: sum
+		sourceColumn: accrued_interest_sek
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column balance
+		dataType: double
+		lineageTag: 3b817ae4-69ed-4972-b39e-a8aeab8d0114
+		summarizeBy: none
+		sourceColumn: balance
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column balance_sek
+		dataType: double
+		lineageTag: 56882f92-b77f-4668-bf63-64ce2b75565d
+		summarizeBy: none
+		sourceColumn: balance_sek
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ltv
+		dataType: double
+		lineageTag: a65a8de8-7e1a-4e47-b4f3-e9950a4a1051
+		summarizeBy: none
+		sourceColumn: ltv
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column preceding_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 808e0a36-c64e-48df-9a34-e0196743a580
+		summarizeBy: none
+		sourceColumn: preceding_id
+
+		annotation SummarizationSetBy = User
+
+	partition 'Loan Balance' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "loan_portfolio"),
+				    analytics_fct_loan_balance = Source{[Schema="analytics",Item="fct_loan_balance"]}[Data]
+				in
+				    analytics_fct_loan_balance
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

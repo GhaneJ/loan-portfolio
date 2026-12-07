@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Date","Loan Account History","Loan Account","Loan Balance","Loan Transaction"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Date
+ref table 'Loan Account History'
+ref table 'Loan Account'
+ref table 'Loan Balance'
+ref table 'Loan Transaction'
+
+ref cultureInfo en-US
+

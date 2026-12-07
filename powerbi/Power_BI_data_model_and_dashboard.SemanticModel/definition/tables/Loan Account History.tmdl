@@ -1,0 +1,303 @@
+table 'Loan Account History'
+	lineageTag: c9db13a0-aadd-4b22-8d6b-cf98c64a1e8d
+
+	measure 'Account Versions' =
+			
+			COUNTROWS('Loan Account History')
+		formatString: 0
+		lineageTag: 2e202b02-83bd-4727-ad5d-4a09cb9547b1
+
+	measure 'Historical Versions' =
+			
+			COALESCE(
+			    CALCULATE(
+			        [Account Versions],
+			        'Loan Account History'[is_current] = FALSE()
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 0251dd14-1807-40b0-ad44-90e08ada0cac
+
+	column loan_account_key
+		dataType: string
+		lineageTag: 68aca14e-48ac-4ab8-94de-babe0b89710f
+		summarizeBy: none
+		sourceColumn: loan_account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column loan_account_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d4b9f7fe-0ee2-4df1-b227-171233fe04f4
+		summarizeBy: none
+		sourceColumn: loan_account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d6e8eafc-5304-4b6a-bc38-611922f0622b
+		summarizeBy: none
+		sourceColumn: source_id
+
+		annotation SummarizationSetBy = User
+
+	column account_number
+		dataType: string
+		lineageTag: eb83197a-3371-4ca8-9ec8-5634e9dc82b3
+		summarizeBy: none
+		sourceColumn: account_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column iban
+		dataType: string
+		lineageTag: 1d6e364e-f722-48cd-b849-ee0cbe559e23
+		summarizeBy: none
+		sourceColumn: iban
+
+		annotation SummarizationSetBy = Automatic
+
+	column bban
+		dataType: string
+		lineageTag: c9d54b48-8415-45e9-b35c-bfc680a5d400
+		summarizeBy: none
+		sourceColumn: bban
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_currency_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ef43218c-1344-4235-b605-dc659a8b459f
+		summarizeBy: none
+		sourceColumn: account_currency_id
+
+		annotation SummarizationSetBy = User
+
+	column account_currency
+		dataType: string
+		lineageTag: 8acb30b2-cc6d-4e97-8a7f-05e2bf42dbb2
+		summarizeBy: none
+		sourceColumn: account_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d62d12e-30d3-4c9c-bf7a-cb54990b9e8a
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = User
+
+	column organization_name
+		dataType: string
+		lineageTag: 961ec51e-828a-4390-b4b3-430d17dfd252
+		summarizeBy: none
+		sourceColumn: organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 75f26794-1639-4793-b8b3-c6d3103c0124
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = User
+
+	column broker_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fe502cf-d3b2-4947-9d15-695e54d1bf55
+		summarizeBy: none
+		sourceColumn: broker_id
+
+		annotation SummarizationSetBy = User
+
+	column open_date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 762d781f-da12-4a18-91ec-6c24a3591009
+		summarizeBy: none
+		sourceColumn: open_date_id
+
+		annotation SummarizationSetBy = User
+
+	column open_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3d45f826-73ae-4ee8-ab0d-97cbb30de317
+		summarizeBy: none
+		sourceColumn: open_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cancelled_date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 698c359b-4561-4a32-9fdb-0a4616eb3027
+		summarizeBy: none
+		sourceColumn: cancelled_date_id
+
+		annotation SummarizationSetBy = User
+
+	column cancelled_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 959d4f31-0e89-443e-8990-51b02273f411
+		summarizeBy: none
+		sourceColumn: cancelled_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column value_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d14fd2e0-d083-4e23-abb6-c7b0a72dabeb
+		summarizeBy: none
+		sourceColumn: value_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column maturity_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ca427b1c-3595-4d9e-bbe9-41acd0447f4b
+		summarizeBy: none
+		sourceColumn: maturity_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d2c2b05a-2a9f-46d8-a36d-0ec3d9ffe6cb
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column product
+		dataType: string
+		lineageTag: 2bd03126-0499-4282-9a25-13e419a9e7ef
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoice_day
+		dataType: int64
+		formatString: 0
+		lineageTag: e4e2f8b3-b405-431a-81a1-c6db27e9a219
+		summarizeBy: none
+		sourceColumn: invoice_day
+
+		annotation SummarizationSetBy = User
+
+	column current_installment_amount
+		dataType: double
+		lineageTag: ebc159af-56b2-431a-8bb8-8b9e3efdfcce
+		summarizeBy: sum
+		sourceColumn: current_installment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column current_invoice_fee
+		dataType: double
+		lineageTag: 8397a738-4d7c-409b-9ea5-0d0b93969dcc
+		summarizeBy: sum
+		sourceColumn: current_invoice_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column repayment_rate
+		dataType: double
+		lineageTag: 5e647107-2950-4883-8b90-d7a52e109885
+		summarizeBy: none
+		sourceColumn: repayment_rate
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column next_invoice_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cb529b57-48a5-4b90-b2df-4fe651cb5eda
+		summarizeBy: none
+		sourceColumn: next_invoice_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calculated_maturity_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8db6d7df-8cf0-4821-8412-ef5f96b1a331
+		summarizeBy: none
+		sourceColumn: calculated_maturity_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valid_from
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 45482057-5789-4fff-9c24-2e656bf9d491
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_to
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a52c6794-0fd4-4cc8-b758-9d7e27080a87
+		summarizeBy: none
+		sourceColumn: valid_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eebeb409-4cf6-4991-9486-932eee60c9e9
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Loan Account History' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "loan_portfolio"),
+				    analytics_dim_loan_account = Source{[Schema="analytics",Item="dim_loan_account"]}[Data]
+				in
+				    analytics_dim_loan_account
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
