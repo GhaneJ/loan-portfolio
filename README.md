@@ -5,88 +5,124 @@ Datafångst, migrering och förädling
 
 ## Introduction
 
-The project prepares loan account, balance and transaction data for reporting in Power BI. PostgreSQL stores the data and dbt handles the transformations.
+In this assignment, I built an ELT pipeline using Python, PostgreSQL and dbt to prepare loan account, balance and transaction data for an interactive Power BI report.
 
 ## Source data
 
 | File | Records | Description |
 | --- | ---: | --- |
-| Raw_Loan_Account(1).csv | 499 | Loan account details |
-| Raw_Loan_Balance(1).csv | 4,657 | Periodic balances |
-| Raw_Loan_Transaction(1).csv | 1,475 | Individual transactions |
+| `Raw_Loan_Account(1).csv` | 499 | Loan account details |
+| `Raw_Loan_Balance(1).csv` | 4,657 | Periodic balances |
+| `Raw_Loan_Transaction(1).csv` | 1,475 | Individual transactions |
 
-The original files are stored in `data/raw`. They use semicolon delimiters, decimal commas and literal NULL markers.
+I kept the original CSV files unchanged in `data/raw`. They use semicolon delimiters, decimal commas and literal NULL markers.
 
-## Architecture
+## Data ingestion and cleansing
 
-The pipeline consists of a raw layer, a cleansed layer and an analytical layer. Power BI connects to the analytical layer.
+I divided the PostgreSQL database into three data processing schemas: `raw`, `cleansed` and `analytics`. I use a separate `snapshots` schema to maintain historical loan account records. Power BI reads exclusively from the `analytics` schema.
 
-The analytical layer consists of a calendar, a current account dimension, a historical account dimension and two fact tables. Account history is maintained through a dbt snapshot.
+The Python loader validates file headers, row structure and source identifiers. It stores the original values as text in the raw tables. Each table has a primary key based on its source identifier. New records are inserted, changed records are updated and unchanged records are left untouched. I retain records absent from subsequent files because the assignment describes growing sources. All three tables are loaded in a single database transaction.
 
-## Raw data ingestion
+In the cleansed layer, I use three dbt views to standardize column names and convert values to appropriate data types. Empty strings and literal NULL values become SQL NULL. Decimal commas are converted without rounding, and the missing cancellation date identifier (`-1`) becomes NULL. All source rows and columns are preserved.
 
-The ingestion script checks the file headers, row structure and source identifiers before loading the data. Source columns are stored as text, with their original names and values. Data type conversions and NULL handling belong to the cleansed layer.
-
-Each table has a primary key based on its source identifier. New records are inserted and changed records are updated. Unchanged records are left untouched. Records missing from a subsequent file are retained because the assignment describes growing sources; deletion handling is not assumed.
-
-All three tables are loaded in one database transaction. A failure rolls back the load.
-
-## Running the project
-
-Create a dedicated Python virtual environment with `python -m venv .venv`, activate it with `.\.venv\Scripts\Activate.ps1` and install the pinned dependencies with `python -m pip install -r requirements.txt`. Create a dedicated PostgreSQL database named `loan_portfolio` in pgAdmin before running the loader. 
-
-From the project directory in PowerShell, with the virtual environment activated:
-
-```powershell
-python scripts/run_pipeline.py
-```
-
-The script prompts for the PostgreSQL password if it is not already set for the terminal session. It runs the raw loader and then dbt build, stopping if either fails. dbt State is disabled for local execution. The default connection is localhost:5432, user postgres. Set PGHOST, PGPORT or PGUSER in the environment if needed. No password is stored in the project.
-
-On an empty database, the first load should insert 499, 4,657 and 1,475 records. A second load with unchanged files should report zero inserted or updated records in all three tables.
-
-## Cleansed layer
-
-The staging models are views in the `cleansed` schema. They preserve all source columns and rows, standardize names and convert populated identifiers, monetary amounts and dates to suitable PostgreSQL types.
-
-Literal NULL and empty strings become SQL NULL. Decimal commas become decimal points before conversion to numeric, without rounding. The cancellation date identifier -1 becomes NULL because the corresponding cancellation date is missing. Other identifiers are not recoded. Date identifiers remain numeric keys; actual date columns use the date type. Columns with no observed values retain text unless their meaning establishes a type (such as maturity date or repayment rate).
-
-Tests cover source row counts, unique and required keys, account relationships, balance grain and agreement between account dates and date identifiers. Views do not persist duplicate rows on repeated execution.
-
-## Analytical layer
+## Analytical model
 
 | Model | Grain |
 | --- | --- |
-| dim_loan_account_identity | One current row per loan account |
-| dim_loan_account | One observed version of a loan account |
-| dim_date | One calendar day |
-| fct_loan_balance | One source balance record per account and reporting date |
-| fct_loan_transaction | One source transaction |
+| `dim_loan_account_identity` | One current row per loan account |
+| `dim_loan_account` | One observed version of a loan account |
+| `dim_date` | One calendar day |
+| `fct_loan_balance` | One balance record per account and reporting date |
+| `fct_loan_transaction` | One individual transaction |
 
-The analytical models are tables rebuilt from their dependencies. For the small proof-of-concept dataset, this is simpler than maintaining incremental fact models. The snapshot is persistent and must not be dropped during normal execution.
+I materialized the analytical models as tables. Rebuilding them is sufficient for this dataset, while the snapshot is retained between executions. Both fact tables preserve the cleansed source columns and identifiers. The date dimension covers complete calendar years from the earliest to the latest source date, including maturity dates.
 
-Both facts retain their source identifiers and all cleansed columns. The account identifier links them to the current account dimension. The date dimension covers complete calendar years spanning all available source dates, including maturity dates.
+### Historical account information
 
-Amounts in SEK are used for portfolio-level reporting. Original currency amounts and signs are retained. Balances are point-in-time measures and must not be summed across dates. Product identifiers in the balance records are retained independently of the current account product.
+I used a dbt snapshot with the `check` strategy and `loan_account_id` as the unique key to implement Slowly Changing Dimension Type 2 (SCD Type 2). The snapshot compares all cleansed account attributes. When an attribute changes, the previous version is closed and a new version is created. Unchanged accounts retain their existing versions.
 
-## Account history
+The source does not contain historical effective dates for account attributes, and the supplied fact records predate the first snapshot. I therefore link both fact tables to the stable account ID in the current account dimension, rather than assigning unverified historical versions to earlier events. Historical versions are available separately with their validity timestamps and current-version flag.
 
-The snapshot uses the check strategy with the loan account identifier as its unique key. All cleansed attributes are checked for changes. A change closes the previous observed version and creates a new one. An unchanged account does not acquire another version.
+## Power BI report
 
-The historical dimension exposes the snapshot version key, validity timestamps and current flag. The source does not establish historical effective dates for account attributes. Existing facts predate the first snapshot; joining them to a supposed historical version would give a misleading impression of precision. Instead, the facts join to the stable account identifier in the current account dimension. Historical versions can be examined separately through that same identifier. Current account filters describe current attributes, not necessarily attributes at the transaction or balance date.
+I imported the five analytical tables into Power BI and created five active, single-direction, one-to-many relationships. I marked the Date table using `full_date` and defined explicit DAX measures for the reporting calculations.
+
+The report includes a Welcome page and five analytical pages:
+
+| Page | Content |
+| --- | --- |
+| Portfolio | Loan accounts, latest balance and monthly balance development |
+| Transactions | Transaction count, signed amounts, absolute volume and transaction types |
+| Products | Account coverage, balances and transaction activity by current product |
+| Account lifecycle | Account openings, cancellations and account register |
+| Account history | Observed account versions and validity intervals |
+
+The navigation and page-specific filters allow the user to explore the four required metrics: Loan Account, Loan Transaction, Transaction Amount and Loan Balance.
+
+I kept the transaction period (January–May 2023) separate from the balance period (June 2023–May 2024). The loan account measure counts distinct supplied account IDs. For portfolio-level amounts, I use SEK and preserve the original transaction signs. Absolute transaction volume is reported separately.
+
+Loan balances are calculated at the latest available reporting date in the selected period, not summed across dates. I use a common snapshot date across products. A missing balance is displayed as blank, while an actual zero remains zero. Product comparisons use current account attributes, which may differ from the product recorded on the original fact date.
 
 ## Verification
 
-The initial raw load inserted 6,631 records. A second load reported zero inserts or updates. PostgreSQL connectivity and the first cleansed build were verified on the development machine: all three models and all 19 data tests passed.
+On 27 November 2026, I verified the full pipeline. The first raw load inserted 6,631 records; a second load inserted or updated none. The complete dbt builds passed all 59 operations: eight models, one snapshot and 50 data tests. The tests cover keys, relationships, row reconciliation, date consistency, balance grain and account validity intervals.
 
-The analytical tests check keys, relationships, date coverage, current account versions, non-overlapping validity periods and complete row reconciliation. Both complete dbt builds passed on 27 November 2026: 8 models, 1 snapshot and 50 data tests (59 successful tasks each). The first snapshot created 499 versions; the second created none. All five analytical table counts matched expectations.
+### Idempotency and account history
 
-### Repeatability and history test
+I ran the automated verification in a separate PostgreSQL database to avoid changing the assignment data.
+
+| Test | Result |
+| --- | --- |
+| Repeated execution with unchanged data | Identical row counts and SHA-256 content hashes across all 12 relations |
+| Initial snapshot | 499 versions |
+| Invoice fee change on account 1 (5 to 6) | One additional version; previous version retained and new version current |
+| Repeated execution after the change | No additional version |
+| Balance and transaction facts | Unchanged |
+
+All four isolated verification builds passed. The temporary database was removed after testing. The original source files and assignment database were not modified by the test. The actual terminal output and detailed verification results are included under `verification` in the submission.
+
+### Power BI reconciliation
+
+On 29 November 2026, I ran the baseline DAX query in Power BI Desktop. All 88 checks passed, including product and account filters, monthly transaction and balance results, account openings and cancellations, transaction types and empty reporting periods.
+
+| Measure | Verified baseline |
+| --- | ---: |
+| Loan Accounts | 499 |
+| Loan Transactions | 1,475 |
+| Transaction Amount SEK | -14,555,498.24038 |
+| Transaction Volume SEK | 18,790,907.20158 |
+| Loan Balance SEK | 54,546,288.05054 |
+| Balance Reporting Date | 2024-05-12 |
+| Accounts in Balance Snapshot | 287 |
+| Account Versions | 499 |
+| Historical Versions | 0 |
+| Accounts Cancelled | 212 |
+
+The financial checks use a tolerance of 0.01 SEK. The baseline query and reference values are included in `verification/powerbi_baseline.dax` and `verification/powerbi_expected.csv`.
+
+I also checked the Welcome navigation, product filtering on Portfolio and Products, month selection on Transactions, the 2023 cancellation tooltip and the account-history KPI response to selecting an account. The report contains no simulated historical changes; the history test was performed separately.
+
+## Running the project
+
+I used Python 3.13.15 and PostgreSQL on Windows. The Python dependencies are pinned in `requirements.txt`.
+
+Create a PostgreSQL database named `loan_portfolio`. In PowerShell, from the extracted dbt project directory:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python scripts/run_pipeline.py
+```
+
+The orchestration script runs the loader followed by `dbt build` and stops on failure. The default database connection is `localhost:5432` with user `postgres`. Set `PGHOST`, `PGPORT` or `PGUSER` if needed. The script prompts for the password unless `PGPASSWORD` is already set. No password is stored in the project.
+
+To repeat the automated verification, run:
 
 ```powershell
 python scripts/verify_pipeline.py
 ```
 
-The verification script creates a uniquely named temporary PostgreSQL database using the configured user (which needs CREATE DATABASE permission). It runs the complete pipeline twice and compares the row counts and SHA-256 hashes of the complete row contents of all 12 relations. It then changes one invoice fee in the isolated raw table and builds the transformations twice, checking that the previous version is retained, the new version is current, the facts are unchanged and the second build adds no version.
+The database user needs permission to create a temporary database. The script saves successful verification results to `verification/pipeline_verification.json`. dbt State is disabled for local execution; the installed dbt version reports a non-blocking environment variable deprecation warning.
 
-The original CSV files and the assignment database are not modified by the test. The temporary database is removed at the end, and a successful result is saved in `verification/pipeline_verification.json`. The controlled change test is not yet verified on the development machine.
+The submitted Power BI report uses Import mode. It can be explored using the saved data without a database connection. Refreshing requires access to the PostgreSQL database. The baseline DAX query can be run in DAX query view against the unchanged source sample.

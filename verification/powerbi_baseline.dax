@@ -1,0 +1,115 @@
+// Loan Portfolio - source baseline validation (original three CSV files).
+// Run in Power BI Desktop DAX query view after refresh, not as a measure.
+// A blank expected result means there is no corresponding source record.
+// Monetary values allow 0.01 SEK difference for Power BI numeric representation.
+// This baseline assumes the unchanged source sample and no production historical changes.
+DEFINE
+    VAR Checks =
+        UNION(
+        ROW("Check", "01 All data | Loan accounts", "Actual", [Loan Accounts], "Expected", 499, "Tolerance", 0),
+        ROW("Check", "01 All data | Transaction count", "Actual", [Loan Transactions], "Expected", 1475, "Tolerance", 0),
+        ROW("Check", "01 All data | Net amount SEK", "Actual", [Transaction Amount SEK], "Expected", -14555498.24038, "Tolerance", 0.01),
+        ROW("Check", "01 All data | Absolute volume SEK", "Actual", [Transaction Volume SEK], "Expected", 18790907.20158, "Tolerance", 0.01),
+        ROW("Check", "01 All data | Latest loan balance SEK", "Actual", [Loan Balance SEK], "Expected", 54546288.05054, "Tolerance", 0.01),
+        ROW("Check", "01 All data | Accounts in snapshot", "Actual", [Accounts in Balance Snapshot], "Expected", 287, "Tolerance", 0),
+        ROW("Check", "01 All data | Accounts opened", "Actual", [Accounts Opened], "Expected", 499, "Tolerance", 0),
+        ROW("Check", "01 All data | Latest balance date key", "Actual", [Latest Balance Date Key], "Expected", 20240512, "Tolerance", 0),
+        ROW("Check", "01 All data | Balance reporting date (YYYYMMDD)", "Actual", VAR d = [Balance Reporting Date] RETURN IF(ISBLANK(d), BLANK(), YEAR(d)*10000 + MONTH(d)*100 + DAY(d)), "Expected", 20240512, "Tolerance", 0),
+        ROW("Check", "01 All data | Account versions", "Actual", [Account Versions], "Expected", 499, "Tolerance", 0),
+        ROW("Check", "01 All data | Closed historical versions", "Actual", [Historical Versions], "Expected", 0, "Tolerance", 0),
+        ROW("Check", "02 Product 1 | NF1 CL Unsecured loan | Loan accounts", "Actual", CALCULATE([Loan Accounts], 'Loan Account'[product] = "NF1 CL Unsecured loan"), "Expected", 64, "Tolerance", 0),
+        ROW("Check", "02 Product 1 | NF1 CL Unsecured loan | Transaction count", "Actual", CALCULATE([Loan Transactions], 'Loan Account'[product] = "NF1 CL Unsecured loan"), "Expected", 348, "Tolerance", 0),
+        ROW("Check", "02 Product 1 | NF1 CL Unsecured loan | Net amount SEK", "Actual", CALCULATE([Transaction Amount SEK], 'Loan Account'[product] = "NF1 CL Unsecured loan"), "Expected", -5005378.90027, "Tolerance", 0.01),
+        ROW("Check", "02 Product 1 | NF1 CL Unsecured loan | Absolute volume SEK", "Actual", CALCULATE([Transaction Volume SEK], 'Loan Account'[product] = "NF1 CL Unsecured loan"), "Expected", 6964222.95287, "Tolerance", 0.01),
+        ROW("Check", "02 Product 1 | NF1 CL Unsecured loan | Latest loan balance SEK", "Actual", CALCULATE([Loan Balance SEK], 'Loan Account'[product] = "NF1 CL Unsecured loan"), "Expected", 16635230.69441, "Tolerance", 0.01),
+        ROW("Check", "02 Product 1 | NF1 CL Unsecured loan | Accounts in snapshot", "Actual", CALCULATE([Accounts in Balance Snapshot], 'Loan Account'[product] = "NF1 CL Unsecured loan"), "Expected", 61, "Tolerance", 0),
+        ROW("Check", "02 Product 1 | Common snapshot date", "Actual", CALCULATE([Latest Balance Date Key], 'Loan Account'[product] = "NF1 CL Unsecured loan"), "Expected", 20240512, "Tolerance", 0),
+        ROW("Check", "02 Product 2 | Nordic CL Unsecured loan | Loan accounts", "Actual", CALCULATE([Loan Accounts], 'Loan Account'[product] = "Nordic CL Unsecured loan"), "Expected", 148, "Tolerance", 0),
+        ROW("Check", "02 Product 2 | Nordic CL Unsecured loan | Transaction count", "Actual", CALCULATE([Loan Transactions], 'Loan Account'[product] = "Nordic CL Unsecured loan"), "Expected", 583, "Tolerance", 0),
+        ROW("Check", "02 Product 2 | Nordic CL Unsecured loan | Net amount SEK", "Actual", CALCULATE([Transaction Amount SEK], 'Loan Account'[product] = "Nordic CL Unsecured loan"), "Expected", -4555211.55993, "Tolerance", 0.01),
+        ROW("Check", "02 Product 2 | Nordic CL Unsecured loan | Absolute volume SEK", "Actual", CALCULATE([Transaction Volume SEK], 'Loan Account'[product] = "Nordic CL Unsecured loan"), "Expected", 6831776.46853, "Tolerance", 0.01),
+        ROW("Check", "02 Product 2 | Nordic CL Unsecured loan | Latest loan balance SEK", "Actual", CALCULATE([Loan Balance SEK], 'Loan Account'[product] = "Nordic CL Unsecured loan"), "Expected", 10155737.14407, "Tolerance", 0.01),
+        ROW("Check", "02 Product 2 | Nordic CL Unsecured loan | Accounts in snapshot", "Actual", CALCULATE([Accounts in Balance Snapshot], 'Loan Account'[product] = "Nordic CL Unsecured loan"), "Expected", 75, "Tolerance", 0),
+        ROW("Check", "02 Product 2 | Common snapshot date", "Actual", CALCULATE([Latest Balance Date Key], 'Loan Account'[product] = "Nordic CL Unsecured loan"), "Expected", 20240512, "Tolerance", 0),
+        ROW("Check", "02 Product 3 | Nordic OLD Unsecured loan | Loan accounts", "Actual", CALCULATE([Loan Accounts], 'Loan Account'[product] = "Nordic OLD Unsecured loan"), "Expected", 287, "Tolerance", 0),
+        ROW("Check", "02 Product 3 | Nordic OLD Unsecured loan | Transaction count", "Actual", CALCULATE([Loan Transactions], 'Loan Account'[product] = "Nordic OLD Unsecured loan"), "Expected", 544, "Tolerance", 0),
+        ROW("Check", "02 Product 3 | Nordic OLD Unsecured loan | Net amount SEK", "Actual", CALCULATE([Transaction Amount SEK], 'Loan Account'[product] = "Nordic OLD Unsecured loan"), "Expected", -4994907.78018, "Tolerance", 0.01),
+        ROW("Check", "02 Product 3 | Nordic OLD Unsecured loan | Absolute volume SEK", "Actual", CALCULATE([Transaction Volume SEK], 'Loan Account'[product] = "Nordic OLD Unsecured loan"), "Expected", 4994907.78018, "Tolerance", 0.01),
+        ROW("Check", "02 Product 3 | Nordic OLD Unsecured loan | Latest loan balance SEK", "Actual", CALCULATE([Loan Balance SEK], 'Loan Account'[product] = "Nordic OLD Unsecured loan"), "Expected", 27755320.21206, "Tolerance", 0.01),
+        ROW("Check", "02 Product 3 | Nordic OLD Unsecured loan | Accounts in snapshot", "Actual", CALCULATE([Accounts in Balance Snapshot], 'Loan Account'[product] = "Nordic OLD Unsecured loan"), "Expected", 151, "Tolerance", 0),
+        ROW("Check", "02 Product 3 | Common snapshot date", "Actual", CALCULATE([Latest Balance Date Key], 'Loan Account'[product] = "Nordic OLD Unsecured loan"), "Expected", 20240512, "Tolerance", 0),
+        ROW("Check", "03 Transactions 2023-01 | Transaction count", "Actual", CALCULATE([Loan Transactions], 'Date'[year_month] = "2023-01"), "Expected", 197, "Tolerance", 0),
+        ROW("Check", "03 Transactions 2023-01 | Net amount SEK", "Actual", CALCULATE([Transaction Amount SEK], 'Date'[year_month] = "2023-01"), "Expected", 1006392.68154, "Tolerance", 0.01),
+        ROW("Check", "03 Transactions 2023-01 | Absolute volume SEK", "Actual", CALCULATE([Transaction Volume SEK], 'Date'[year_month] = "2023-01"), "Expected", 2977818.01106, "Tolerance", 0.01),
+        ROW("Check", "03 Transactions 2023-02 | Transaction count", "Actual", CALCULATE([Loan Transactions], 'Date'[year_month] = "2023-02"), "Expected", 71, "Tolerance", 0),
+        ROW("Check", "03 Transactions 2023-02 | Net amount SEK", "Actual", CALCULATE([Transaction Amount SEK], 'Date'[year_month] = "2023-02"), "Expected", -759659.02085, "Tolerance", 0.01),
+        ROW("Check", "03 Transactions 2023-02 | Absolute volume SEK", "Actual", CALCULATE([Transaction Volume SEK], 'Date'[year_month] = "2023-02"), "Expected", 759659.02085, "Tolerance", 0.01),
+        ROW("Check", "03 Transactions 2023-03 | Transaction count", "Actual", CALCULATE([Loan Transactions], 'Date'[year_month] = "2023-03"), "Expected", 59, "Tolerance", 0),
+        ROW("Check", "03 Transactions 2023-03 | Net amount SEK", "Actual", CALCULATE([Transaction Amount SEK], 'Date'[year_month] = "2023-03"), "Expected", -1728752.65580, "Tolerance", 0.01),
+        ROW("Check", "03 Transactions 2023-03 | Absolute volume SEK", "Actual", CALCULATE([Transaction Volume SEK], 'Date'[year_month] = "2023-03"), "Expected", 1979950.92440, "Tolerance", 0.01),
+        ROW("Check", "03 Transactions 2023-04 | Transaction count", "Actual", CALCULATE([Loan Transactions], 'Date'[year_month] = "2023-04"), "Expected", 419, "Tolerance", 0),
+        ROW("Check", "03 Transactions 2023-04 | Net amount SEK", "Actual", CALCULATE([Transaction Amount SEK], 'Date'[year_month] = "2023-04"), "Expected", -4208780.20876, "Tolerance", 0.01),
+        ROW("Check", "03 Transactions 2023-04 | Absolute volume SEK", "Actual", CALCULATE([Transaction Volume SEK], 'Date'[year_month] = "2023-04"), "Expected", 4208780.20876, "Tolerance", 0.01),
+        ROW("Check", "03 Transactions 2023-05 | Transaction count", "Actual", CALCULATE([Loan Transactions], 'Date'[year_month] = "2023-05"), "Expected", 729, "Tolerance", 0),
+        ROW("Check", "03 Transactions 2023-05 | Net amount SEK", "Actual", CALCULATE([Transaction Amount SEK], 'Date'[year_month] = "2023-05"), "Expected", -8864699.03651, "Tolerance", 0.01),
+        ROW("Check", "03 Transactions 2023-05 | Absolute volume SEK", "Actual", CALCULATE([Transaction Volume SEK], 'Date'[year_month] = "2023-05"), "Expected", 8864699.03651, "Tolerance", 0.01),
+        ROW("Check", "04 Balance 2023-06 | Latest loan balance SEK", "Actual", CALCULATE([Loan Balance SEK], 'Date'[year_month] = "2023-06"), "Expected", 0, "Tolerance", 0.01),
+        ROW("Check", "04 Balance 2023-06 | Accounts in snapshot", "Actual", CALCULATE([Accounts in Balance Snapshot], 'Date'[year_month] = "2023-06"), "Expected", 346, "Tolerance", 0),
+        ROW("Check", "04 Balance 2023-06 | Latest date key", "Actual", CALCULATE([Latest Balance Date Key], 'Date'[year_month] = "2023-06"), "Expected", 20230619, "Tolerance", 0),
+        ROW("Check", "04 Balance 2023-11 | Latest loan balance SEK", "Actual", CALCULATE([Loan Balance SEK], 'Date'[year_month] = "2023-11"), "Expected", 57103849.78800, "Tolerance", 0.01),
+        ROW("Check", "04 Balance 2023-11 | Accounts in snapshot", "Actual", CALCULATE([Accounts in Balance Snapshot], 'Date'[year_month] = "2023-11"), "Expected", 297, "Tolerance", 0),
+        ROW("Check", "04 Balance 2023-11 | Latest date key", "Actual", CALCULATE([Latest Balance Date Key], 'Date'[year_month] = "2023-11"), "Expected", 20231127, "Tolerance", 0),
+        ROW("Check", "04 Balance 2024-02 | Latest loan balance SEK", "Actual", CALCULATE([Loan Balance SEK], 'Date'[year_month] = "2024-02"), "Expected", 54495714.40839, "Tolerance", 0.01),
+        ROW("Check", "04 Balance 2024-02 | Accounts in snapshot", "Actual", CALCULATE([Accounts in Balance Snapshot], 'Date'[year_month] = "2024-02"), "Expected", 323, "Tolerance", 0),
+        ROW("Check", "04 Balance 2024-02 | Latest date key", "Actual", CALCULATE([Latest Balance Date Key], 'Date'[year_month] = "2024-02"), "Expected", 20240206, "Tolerance", 0),
+        ROW("Check", "04 Balance 2024-03 | Latest loan balance SEK", "Actual", CALCULATE([Loan Balance SEK], 'Date'[year_month] = "2024-03"), "Expected", 56595449.40591, "Tolerance", 0.01),
+        ROW("Check", "04 Balance 2024-03 | Accounts in snapshot", "Actual", CALCULATE([Accounts in Balance Snapshot], 'Date'[year_month] = "2024-03"), "Expected", 290, "Tolerance", 0),
+        ROW("Check", "04 Balance 2024-03 | Latest date key", "Actual", CALCULATE([Latest Balance Date Key], 'Date'[year_month] = "2024-03"), "Expected", 20240330, "Tolerance", 0),
+        ROW("Check", "04 Balance 2024-05 | Latest loan balance SEK", "Actual", CALCULATE([Loan Balance SEK], 'Date'[year_month] = "2024-05"), "Expected", 54546288.05054, "Tolerance", 0.01),
+        ROW("Check", "04 Balance 2024-05 | Accounts in snapshot", "Actual", CALCULATE([Accounts in Balance Snapshot], 'Date'[year_month] = "2024-05"), "Expected", 287, "Tolerance", 0),
+        ROW("Check", "04 Balance 2024-05 | Latest date key", "Actual", CALCULATE([Latest Balance Date Key], 'Date'[year_month] = "2024-05"), "Expected", 20240512, "Tolerance", 0),
+        ROW("Check", "05 Accounts opened 2017", "Actual", CALCULATE([Accounts Opened], 'Date'[year] = 2017), "Expected", 104, "Tolerance", 0),
+        ROW("Check", "05 Accounts opened 2018", "Actual", CALCULATE([Accounts Opened], 'Date'[year] = 2018), "Expected", 215, "Tolerance", 0),
+        ROW("Check", "05 Accounts opened 2019", "Actual", CALCULATE([Accounts Opened], 'Date'[year] = 2019), "Expected", 30, "Tolerance", 0),
+        ROW("Check", "05 Accounts opened 2022", "Actual", CALCULATE([Accounts Opened], 'Date'[year] = 2022), "Expected", 128, "Tolerance", 0),
+        ROW("Check", "05 Accounts opened 2023", "Actual", CALCULATE([Accounts Opened], 'Date'[year] = 2023), "Expected", 22, "Tolerance", 0),
+        ROW("Check", "06 Transaction type 1769", "Actual", CALCULATE([Loan Transactions], 'Loan Transaction'[transaction_type_id] = 1769), "Expected", 318, "Tolerance", 0),
+        ROW("Check", "06 Transaction type 1821", "Actual", CALCULATE([Loan Transactions], 'Loan Transaction'[transaction_type_id] = 1821), "Expected", 154, "Tolerance", 0),
+        ROW("Check", "06 Transaction type 1869", "Actual", CALCULATE([Loan Transactions], 'Loan Transaction'[transaction_type_id] = 1869), "Expected", 26, "Tolerance", 0),
+        ROW("Check", "06 Transaction type 1870", "Actual", CALCULATE([Loan Transactions], 'Loan Transaction'[transaction_type_id] = 1870), "Expected", 962, "Tolerance", 0),
+        ROW("Check", "06 Transaction type 1950", "Actual", CALCULATE([Loan Transactions], 'Loan Transaction'[transaction_type_id] = 1950), "Expected", 15, "Tolerance", 0),
+        ROW("Check", "07 Empty periods | No balances in February 2023", "Actual", CALCULATE([Loan Balance SEK], 'Date'[year_month] = "2023-02"), "Expected", BLANK(), "Tolerance", 0.01),
+        ROW("Check", "07 Empty periods | No transactions in May 2024", "Actual", CALCULATE([Loan Transactions], 'Date'[year_month] = "2024-05"), "Expected", BLANK(), "Tolerance", 0),
+        ROW("Check", "07 Empty periods | No account openings in 2064", "Actual", CALCULATE([Accounts Opened], 'Date'[year] = 2064), "Expected", BLANK(), "Tolerance", 0),
+        ROW("Check", "08 Account 1 | Selected account count", "Actual", CALCULATE([Loan Accounts], 'Loan Account'[loan_account_id] = 1), "Expected", 1, "Tolerance", 0),
+        ROW("Check", "08 Account 1 | Recorded versions", "Actual", CALCULATE([Account Versions], 'Loan Account'[loan_account_id] = 1), "Expected", 1, "Tolerance", 0),
+        ROW("Check", "08 Account 1 | Closed versions", "Actual", CALCULATE([Historical Versions], 'Loan Account'[loan_account_id] = 1), "Expected", 0, "Tolerance", 0),
+        ROW("Check", "08 Account 1 | No balance record", "Actual", CALCULATE([Loan Balance SEK], 'Loan Account'[loan_account_id] = 1), "Expected", BLANK(), "Tolerance", 0.01),
+        ROW("Check", "08 Account 1 | No transaction record", "Actual", CALCULATE([Loan Transactions], 'Loan Account'[loan_account_id] = 1), "Expected", BLANK(), "Tolerance", 0),
+        ROW("Check", "09 Lifecycle | Recorded cancellations", "Actual", [Accounts Cancelled], "Expected", 212, "Tolerance", 0),
+        ROW("Check", "09 Lifecycle | Cancelled in 2019", "Actual", CALCULATE([Accounts Cancelled], 'Date'[year] = 2019), "Expected", 18, "Tolerance", 0),
+        ROW("Check", "09 Lifecycle | Cancelled in 2020", "Actual", CALCULATE([Accounts Cancelled], 'Date'[year] = 2020), "Expected", 35, "Tolerance", 0),
+        ROW("Check", "09 Lifecycle | Cancelled in 2021", "Actual", CALCULATE([Accounts Cancelled], 'Date'[year] = 2021), "Expected", 33, "Tolerance", 0),
+        ROW("Check", "09 Lifecycle | Cancelled in 2022", "Actual", CALCULATE([Accounts Cancelled], 'Date'[year] = 2022), "Expected", 26, "Tolerance", 0),
+        ROW("Check", "09 Lifecycle | Cancelled in 2023", "Actual", CALCULATE([Accounts Cancelled], 'Date'[year] = 2023), "Expected", 94, "Tolerance", 0),
+        ROW("Check", "09 Lifecycle | Cancelled in 2024", "Actual", CALCULATE([Accounts Cancelled], 'Date'[year] = 2024), "Expected", 6, "Tolerance", 0),
+        ROW("Check", "09 Lifecycle | No cancellations in 2017", "Actual", CALCULATE([Accounts Cancelled], 'Date'[year] = 2017), "Expected", BLANK(), "Tolerance", 0)
+        )
+EVALUATE
+    ADDCOLUMNS(
+        Checks,
+        "Result",
+        VAR actualValue = [Actual]
+        VAR expectedValue = [Expected]
+        RETURN
+            IF(
+                ISBLANK(expectedValue),
+                IF(ISBLANK(actualValue), "PASS", "FAIL"),
+                IF(
+                    NOT ISBLANK(actualValue) && ABS(actualValue - expectedValue) <= [Tolerance],
+                    "PASS",
+                    "FAIL"
+                )
+            )
+    )
+ORDER BY [Check]
