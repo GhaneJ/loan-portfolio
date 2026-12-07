@@ -3,18 +3,34 @@
   "name": "53cd3811a9c45f3e812a",
   "displayName": "Account history",
   "displayOption": "FitToPage",
-  "height": 900,
-  "width": 1600,
+  "height": 1200,
+  "width": 1800,
   "objects": {
     "background": [
       {
         "properties": {
-          "color": {
-            "solid": {
-              "color": {
+          "image": {
+            "image": {
+              "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#FAF9F6'"
+                    "Value": "'ledger_history.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "ledger_history.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
                   }
                 }
               }
@@ -23,7 +39,7 @@
           "transparency": {
             "expr": {
               "Literal": {
-                "Value": "0D"
+                "Value": "0.0D"
               }
             }
           }

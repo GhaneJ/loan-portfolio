@@ -1,34 +1,45 @@
 {
-  "name": "Loan portfolio — financial review",
+  "name": "Loan portfolio — Ledger",
   "dataColors": [
-    "#36647B",
-    "#B07D43",
-    "#718D90",
-    "#916C65",
-    "#A5A9A1",
-    "#445C69"
+    "#78B9A5",
+    "#E6BE80",
+    "#A7A2C0",
+    "#DCA16D",
+    "#6C9FBE",
+    "#C4D0A7"
   ],
-  "background": "#FAF9F6",
-  "foreground": "#25343C",
-  "tableAccent": "#36647B",
-  "good": "#36647B",
-  "neutral": "#B07D43",
-  "bad": "#9A524A",
+  "background": "#101F22",
+  "foreground": "#F4F1E8",
+  "tableAccent": "#78B9A5",
+  "good": "#78B9A5",
+  "neutral": "#E6BE80",
+  "bad": "#DF9B95",
   "textClasses": {
     "title": {
-      "fontFace": "Segoe UI",
-      "fontSize": 15,
-      "color": "#25343C"
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 19,
+      "color": "#F4F1E8"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 13,
-      "color": "#57666D"
+      "color": "#F4F1E8"
     },
     "callout": {
-      "fontFace": "Segoe UI",
-      "fontSize": 32,
-      "color": "#25343C"
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 34,
+      "color": "#F4F1E8"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#F4F1E8"
     }
-  }
+  },
+  "foregroundNeutralSecondary": "#B8CDCA",
+  "foregroundNeutralTertiary": "#92A9A7",
+  "foregroundNeutralLight": "#B8CDCA",
+  "backgroundLight": "#20373A",
+  "backgroundNeutral": "#1B3033",
+  "backgroundDark": "#14272A"
 }

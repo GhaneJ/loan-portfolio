@@ -3,18 +3,34 @@
   "name": "81dc075c3d5523021530",
   "displayName": "Transactions",
   "displayOption": "FitToPage",
-  "height": 900,
-  "width": 1600,
+  "height": 1200,
+  "width": 1800,
   "objects": {
     "background": [
       {
         "properties": {
-          "color": {
-            "solid": {
-              "color": {
+          "image": {
+            "image": {
+              "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#FAF9F6'"
+                    "Value": "'ledger_transactions.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "ledger_transactions.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
                   }
                 }
               }
@@ -23,7 +39,7 @@
           "transparency": {
             "expr": {
               "Literal": {
-                "Value": "0D"
+                "Value": "0.0D"
               }
             }
           }

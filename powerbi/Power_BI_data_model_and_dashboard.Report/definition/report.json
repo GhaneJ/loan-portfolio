@@ -68,6 +68,121 @@
           "name": "LoanPortfolio.json",
           "path": "LoanPortfolio.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "entry_history.png",
+          "path": "entry_history.png",
+          "type": "Image"
+        },
+        {
+          "name": "entry_lifecycle.png",
+          "path": "entry_lifecycle.png",
+          "type": "Image"
+        },
+        {
+          "name": "entry_portfolio.png",
+          "path": "entry_portfolio.png",
+          "type": "Image"
+        },
+        {
+          "name": "entry_products.png",
+          "path": "entry_products.png",
+          "type": "Image"
+        },
+        {
+          "name": "entry_transactions.png",
+          "path": "entry_transactions.png",
+          "type": "Image"
+        },
+        {
+          "name": "ledger_history.png",
+          "path": "ledger_history.png",
+          "type": "Image"
+        },
+        {
+          "name": "ledger_home.png",
+          "path": "ledger_home.png",
+          "type": "Image"
+        },
+        {
+          "name": "ledger_lifecycle.png",
+          "path": "ledger_lifecycle.png",
+          "type": "Image"
+        },
+        {
+          "name": "ledger_portfolio.png",
+          "path": "ledger_portfolio.png",
+          "type": "Image"
+        },
+        {
+          "name": "ledger_products.png",
+          "path": "ledger_products.png",
+          "type": "Image"
+        },
+        {
+          "name": "ledger_transactions.png",
+          "path": "ledger_transactions.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_history_0.png",
+          "path": "nav_history_0.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_history_1.png",
+          "path": "nav_history_1.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_home_0.png",
+          "path": "nav_home_0.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_home_1.png",
+          "path": "nav_home_1.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_lifecycle_0.png",
+          "path": "nav_lifecycle_0.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_lifecycle_1.png",
+          "path": "nav_lifecycle_1.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_portfolio_0.png",
+          "path": "nav_portfolio_0.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_portfolio_1.png",
+          "path": "nav_portfolio_1.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_products_0.png",
+          "path": "nav_products_0.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_products_1.png",
+          "path": "nav_products_1.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_transactions_0.png",
+          "path": "nav_transactions_0.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_transactions_1.png",
+          "path": "nav_transactions_1.png",
+          "type": "Image"
         }
       ]
     }

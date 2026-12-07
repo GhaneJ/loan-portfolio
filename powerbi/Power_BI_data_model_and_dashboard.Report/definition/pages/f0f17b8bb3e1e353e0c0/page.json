@@ -3,18 +3,34 @@
   "name": "f0f17b8bb3e1e353e0c0",
   "displayName": "Portfolio",
   "displayOption": "FitToPage",
-  "height": 900,
-  "width": 1600,
+  "height": 1200,
+  "width": 1800,
   "objects": {
     "background": [
       {
         "properties": {
-          "color": {
-            "solid": {
-              "color": {
+          "image": {
+            "image": {
+              "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#FAF9F6'"
+                    "Value": "'ledger_portfolio.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "ledger_portfolio.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
                   }
                 }
               }
@@ -23,7 +39,7 @@
           "transparency": {
             "expr": {
               "Literal": {
-                "Value": "0D"
+                "Value": "0.0D"
               }
             }
           }
@@ -50,6 +66,11 @@
     {
       "source": "575d63b202c65c9aa760",
       "target": "db241262ef4256a29439",
+      "type": "DataFilter"
+    },
+    {
+      "source": "575d63b202c65c9aa760",
+      "target": "ba7b11bba0668d6b1f19",
       "type": "DataFilter"
     }
   ]

@@ -3,18 +3,34 @@
   "name": "57d1f907530c5f17aba2",
   "displayName": "Products",
   "displayOption": "FitToPage",
-  "height": 900,
-  "width": 1600,
+  "height": 1200,
+  "width": 1800,
   "objects": {
     "background": [
       {
         "properties": {
-          "color": {
-            "solid": {
-              "color": {
+          "image": {
+            "image": {
+              "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#FAF9F6'"
+                    "Value": "'ledger_products.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "ledger_products.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
                   }
                 }
               }
@@ -23,12 +39,29 @@
           "transparency": {
             "expr": {
               "Literal": {
-                "Value": "0D"
+                "Value": "0.0D"
               }
             }
           }
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "e9a3d0994d1bf276c0e5",
+      "target": "4bee8e6a6f5f5dd1b531",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e9a3d0994d1bf276c0e5",
+      "target": "6941be5ccf9756b884d0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e9a3d0994d1bf276c0e5",
+      "target": "cf6b3ff39de059dd8937",
+      "type": "NoFilter"
+    }
+  ]
 }
