@@ -15,16 +15,21 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Source data and report data are private local inputs.
+# Only the supplied masked coursework CSVs and final PBIX are tracked.
+# Keep this repository private; other source data and report caches stay local.
 /data/raw/*
 !/data/raw/.gitkeep
+!/data/raw/Raw_Loan_Account(1).csv
+!/data/raw/Raw_Loan_Balance(1).csv
+!/data/raw/Raw_Loan_Transaction(1).csv
 *.pbix
+!/powerbi/Loan_Portfolio.pbix
 *.pbit
 **/.pbi/
 
-# Recorded local verification evidence (retain outside Git).
+# Keep the original coursework verification evidence; ignore other run logs.
 /verification/pipeline_run_*.txt
-/verification/pipeline_verification.json
+!/verification/pipeline_run_2026-11-27.txt
 
 # Submission and backup archives
 *.zip

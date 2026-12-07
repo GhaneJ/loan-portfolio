@@ -1,0 +1,172 @@
+{
+  "verified_at_utc": "2026-11-27T10:05:07.687433+00:00",
+  "database": "loan_portfolio_verify_145b35842db3",
+  "baseline": {
+    "raw.loan_account": {
+      "rows": 499,
+      "sha256": "edc9babb8af5b511e66096a43e20089970b74ec62256215b0c4aad5e2b80649b"
+    },
+    "raw.loan_balance": {
+      "rows": 4657,
+      "sha256": "df4757d7e1eaf7a236ac550fc4e0902bb3c535b2c082226387a3032c94ee05c3"
+    },
+    "raw.loan_transaction": {
+      "rows": 1475,
+      "sha256": "96e0361dbe4d4d3c553e8cacb2235630c3faccfe557b25aeb1da0a08f81da77d"
+    },
+    "cleansed.stg_loan_account": {
+      "rows": 499,
+      "sha256": "4a4341fa2dc835e220739cf6beb866de354ee901565ea9aad60601a1a94d122b"
+    },
+    "cleansed.stg_loan_balance": {
+      "rows": 4657,
+      "sha256": "4be157f5b9edda4e0edaabf213dbaadabe48effbf87eaf2f19168483af372310"
+    },
+    "cleansed.stg_loan_transaction": {
+      "rows": 1475,
+      "sha256": "8393001f28fdc99400e9eb02abf7d9dd951b2983b9c0ff27fd75812652df3e5d"
+    },
+    "snapshots.loan_account_snapshot": {
+      "rows": 499,
+      "sha256": "f20f48fc5dd7481dcff267f8daf0f6dad98f793dd69256be568fad61df30d6aa"
+    },
+    "analytics.dim_loan_account": {
+      "rows": 499,
+      "sha256": "6d7897116b2ac24e06961eeb8a3a2901de7b91e849cedfb713d2a4ee1387b4f6"
+    },
+    "analytics.dim_loan_account_identity": {
+      "rows": 499,
+      "sha256": "4a4341fa2dc835e220739cf6beb866de354ee901565ea9aad60601a1a94d122b"
+    },
+    "analytics.dim_date": {
+      "rows": 17532,
+      "sha256": "a7cf22f65ba3a63fe48e76a8b12813f237b741f8405147ef7132fe649fc52acd"
+    },
+    "analytics.fct_loan_balance": {
+      "rows": 4657,
+      "sha256": "4be157f5b9edda4e0edaabf213dbaadabe48effbf87eaf2f19168483af372310"
+    },
+    "analytics.fct_loan_transaction": {
+      "rows": 1475,
+      "sha256": "8393001f28fdc99400e9eb02abf7d9dd951b2983b9c0ff27fd75812652df3e5d"
+    }
+  },
+  "repeat": {
+    "raw.loan_account": {
+      "rows": 499,
+      "sha256": "edc9babb8af5b511e66096a43e20089970b74ec62256215b0c4aad5e2b80649b"
+    },
+    "raw.loan_balance": {
+      "rows": 4657,
+      "sha256": "df4757d7e1eaf7a236ac550fc4e0902bb3c535b2c082226387a3032c94ee05c3"
+    },
+    "raw.loan_transaction": {
+      "rows": 1475,
+      "sha256": "96e0361dbe4d4d3c553e8cacb2235630c3faccfe557b25aeb1da0a08f81da77d"
+    },
+    "cleansed.stg_loan_account": {
+      "rows": 499,
+      "sha256": "4a4341fa2dc835e220739cf6beb866de354ee901565ea9aad60601a1a94d122b"
+    },
+    "cleansed.stg_loan_balance": {
+      "rows": 4657,
+      "sha256": "4be157f5b9edda4e0edaabf213dbaadabe48effbf87eaf2f19168483af372310"
+    },
+    "cleansed.stg_loan_transaction": {
+      "rows": 1475,
+      "sha256": "8393001f28fdc99400e9eb02abf7d9dd951b2983b9c0ff27fd75812652df3e5d"
+    },
+    "snapshots.loan_account_snapshot": {
+      "rows": 499,
+      "sha256": "f20f48fc5dd7481dcff267f8daf0f6dad98f793dd69256be568fad61df30d6aa"
+    },
+    "analytics.dim_loan_account": {
+      "rows": 499,
+      "sha256": "6d7897116b2ac24e06961eeb8a3a2901de7b91e849cedfb713d2a4ee1387b4f6"
+    },
+    "analytics.dim_loan_account_identity": {
+      "rows": 499,
+      "sha256": "4a4341fa2dc835e220739cf6beb866de354ee901565ea9aad60601a1a94d122b"
+    },
+    "analytics.dim_date": {
+      "rows": 17532,
+      "sha256": "a7cf22f65ba3a63fe48e76a8b12813f237b741f8405147ef7132fe649fc52acd"
+    },
+    "analytics.fct_loan_balance": {
+      "rows": 4657,
+      "sha256": "4be157f5b9edda4e0edaabf213dbaadabe48effbf87eaf2f19168483af372310"
+    },
+    "analytics.fct_loan_transaction": {
+      "rows": 1475,
+      "sha256": "8393001f28fdc99400e9eb02abf7d9dd951b2983b9c0ff27fd75812652df3e5d"
+    }
+  },
+  "changed": {
+    "raw.loan_account": {
+      "rows": 499,
+      "sha256": "105c8f1dae7aea6fda2321cb038ac5ad26b9211dd39a9a411066ea119969d27e"
+    },
+    "raw.loan_balance": {
+      "rows": 4657,
+      "sha256": "df4757d7e1eaf7a236ac550fc4e0902bb3c535b2c082226387a3032c94ee05c3"
+    },
+    "raw.loan_transaction": {
+      "rows": 1475,
+      "sha256": "96e0361dbe4d4d3c553e8cacb2235630c3faccfe557b25aeb1da0a08f81da77d"
+    },
+    "cleansed.stg_loan_account": {
+      "rows": 499,
+      "sha256": "ea705c88af46324160f7e2d2a3dc056ca8bd30bef9294f9e23071373f140da78"
+    },
+    "cleansed.stg_loan_balance": {
+      "rows": 4657,
+      "sha256": "4be157f5b9edda4e0edaabf213dbaadabe48effbf87eaf2f19168483af372310"
+    },
+    "cleansed.stg_loan_transaction": {
+      "rows": 1475,
+      "sha256": "8393001f28fdc99400e9eb02abf7d9dd951b2983b9c0ff27fd75812652df3e5d"
+    },
+    "snapshots.loan_account_snapshot": {
+      "rows": 500,
+      "sha256": "cc76990f93c65edcfc4463e6b96fd1d5e0f4f44d29d0541ccaaa87ca16e7b279"
+    },
+    "analytics.dim_loan_account": {
+      "rows": 500,
+      "sha256": "95a20b725fc33713ce00467779b6feb9bc086192c6098f5b72da7cb337308d32"
+    },
+    "analytics.dim_loan_account_identity": {
+      "rows": 499,
+      "sha256": "ea705c88af46324160f7e2d2a3dc056ca8bd30bef9294f9e23071373f140da78"
+    },
+    "analytics.dim_date": {
+      "rows": 17532,
+      "sha256": "a7cf22f65ba3a63fe48e76a8b12813f237b741f8405147ef7132fe649fc52acd"
+    },
+    "analytics.fct_loan_balance": {
+      "rows": 4657,
+      "sha256": "4be157f5b9edda4e0edaabf213dbaadabe48effbf87eaf2f19168483af372310"
+    },
+    "analytics.fct_loan_transaction": {
+      "rows": 1475,
+      "sha256": "8393001f28fdc99400e9eb02abf7d9dd951b2983b9c0ff27fd75812652df3e5d"
+    }
+  },
+  "account_id": 1,
+  "versions": [
+    {
+      "loan_account_key": "114f030d375c8966eca78aa95ca7bfb5",
+      "current_invoice_fee": "5",
+      "valid_from": "2026-11-27 11:04:42.484168",
+      "valid_to": "2026-11-27 11:04:57.426665",
+      "is_current": false
+    },
+    {
+      "loan_account_key": "ec95cb57f84cc6824d503fec561f89e9",
+      "current_invoice_fee": "6",
+      "valid_from": "2026-11-27 11:04:57.426665",
+      "valid_to": null,
+      "is_current": true
+    }
+  ],
+  "result": "PASS"
+}

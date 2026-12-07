@@ -1,0 +1,5 @@
+# Preserve original coursework files byte for byte.
+/data/raw/*.csv -text
+/powerbi/Loan_Portfolio.pbix -text -diff
+/verification/pipeline_run_2026-11-27.txt -text
+/verification/pipeline_verification.json -text

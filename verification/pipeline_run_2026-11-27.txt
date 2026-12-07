@@ -1,0 +1,746 @@
+PS C:\Projects\loan_portfolio> (Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& c:\Projects\loan_portfolio\.venv\Scripts\Activate.ps1)
+(.venv) PS C:\Projects\loan_portfolio> Expand-Archive `                                            
+>>     -LiteralPath "$HOME\Downloads\loan_portfolio_stage06_update.zip" `
+>>     -DestinationPath "C:\Projects\loan_portfolio" `
+>>     -Force
+(.venv) PS C:\Projects\loan_portfolio> python scripts/run_pipeline.py                                           
+PostgreSQL password: 
+raw.loan_account: input=499, inserted/updated=0, stored=499
+raw.loan_balance: input=4657, inserted/updated=0, stored=4657
+raw.loan_transaction: input=1475, inserted/updated=0, stored=1475
+10:03:39  Running with dbt=1.12.7
+10:03:39  [WARNING][EnvironmentVariableNamespaceDeprecation]: Deprecated
+functionality
+Found custom environment variable `DBT_ENGINE_MANAGE_STATE` in the environment.
+The prefix `DBT_ENGINE` is reserved for dbt engine environment variables. Custom
+environment variables with the prefix `DBT_ENGINE` may cause collisions and
+runtime errors.
+10:03:39  State adapter: dbt-state v2.69.2 is disabled
+10:03:39  Registered adapter: postgres=1.11.0
+10:03:39  Found 8 models, 50 data tests, 1 snapshot, 3 sources, 481 macros
+10:03:39  
+10:03:39  Concurrency: 4 threads (target='dev')
+10:03:39  
+10:03:40  1 of 59 START sql view model cleansed.stg_loan_account ......................... [RUN]
+10:03:40  3 of 59 START sql view model cleansed.stg_loan_transaction ..................... [RUN]
+10:03:40  2 of 59 START sql view model cleansed.stg_loan_balance ......................... [RUN]
+10:03:40  1 of 59 OK created sql view model cleansed.stg_loan_account .................... [CREATE VIEW in 0.18s]
+10:03:40  3 of 59 OK created sql view model cleansed.stg_loan_transaction ................ [CREATE VIEW in 0.17s]
+10:03:40  5 of 59 START test not_null_stg_loan_account_loan_account_id ................... [RUN]
+10:03:40  4 of 59 START test account_date_consistency .................................... [RUN]
+10:03:40  6 of 59 START test not_null_stg_loan_account_open_date ......................... [RUN]
+10:03:40  2 of 59 OK created sql view model cleansed.stg_loan_balance .................... [CREATE VIEW in 0.25s]
+10:03:40  7 of 59 START test not_null_stg_loan_account_open_date_id ...................... [RUN]
+10:03:40  5 of 59 PASS not_null_stg_loan_account_loan_account_id ......................... [PASS in 0.11s]
+10:03:40  4 of 59 PASS account_date_consistency .......................................... [PASS in 0.11s]
+10:03:40  8 of 59 START test unique_stg_loan_account_loan_account_id ..................... [RUN]
+10:03:40  9 of 59 START test not_null_stg_loan_transaction_loan_account_id ............... [RUN]
+10:03:40  6 of 59 PASS not_null_stg_loan_account_open_date ............................... [PASS in 0.10s]
+10:03:40  10 of 59 START test not_null_stg_loan_transaction_loan_account_transaction_id .. [RUN]
+10:03:40  7 of 59 PASS not_null_stg_loan_account_open_date_id ............................ [PASS in 0.09s]
+10:03:40  11 of 59 START test not_null_stg_loan_transaction_transaction_amount_sek ....... [RUN]
+10:03:40  8 of 59 PASS unique_stg_loan_account_loan_account_id ........................... [PASS in 0.10s]
+10:03:40  12 of 59 START test not_null_stg_loan_transaction_transaction_date_id .......... [RUN]
+10:03:40  9 of 59 PASS not_null_stg_loan_transaction_loan_account_id ..................... [PASS in 0.11s]
+10:03:40  13 of 59 START test relationships_stg_loan_transaction_loan_account_id__loan_account_id__ref_stg_loan_account_  [RUN]
+10:03:40  10 of 59 PASS not_null_stg_loan_transaction_loan_account_transaction_id ........ [PASS in 0.19s]
+10:03:40  14 of 59 START test unique_stg_loan_transaction_loan_account_transaction_id .... [RUN]
+10:03:40  11 of 59 PASS not_null_stg_loan_transaction_transaction_amount_sek ............. [PASS in 0.18s]
+10:03:40  15 of 59 START test balance_grain .............................................. [RUN]
+10:03:40  14 of 59 PASS unique_stg_loan_transaction_loan_account_transaction_id .......... [PASS in 0.06s]
+10:03:40  16 of 59 START test not_null_stg_loan_balance_balance_date_id .................. [RUN]
+10:03:40  12 of 59 PASS not_null_stg_loan_transaction_transaction_date_id ................ [PASS in 0.20s]
+10:03:40  13 of 59 PASS relationships_stg_loan_transaction_loan_account_id__loan_account_id__ref_stg_loan_account_  [PASS in 0.19s]
+10:03:40  17 of 59 START test not_null_stg_loan_balance_balance_sek ...................... [RUN]
+10:03:40  15 of 59 PASS balance_grain .................................................... [PASS in 0.08s]
+10:03:40  18 of 59 START test not_null_stg_loan_balance_loan_account_balance_id .......... [RUN]
+10:03:40  19 of 59 START test not_null_stg_loan_balance_loan_account_id .................. [RUN]
+10:03:40  16 of 59 PASS not_null_stg_loan_balance_balance_date_id ........................ [PASS in 0.07s]
+10:03:40  20 of 59 START test relationships_stg_loan_balance_loan_account_id__loan_account_id__ref_stg_loan_account_  [RUN]
+10:03:40  17 of 59 PASS not_null_stg_loan_balance_balance_sek ............................ [PASS in 0.09s]
+10:03:40  21 of 59 START test staging_row_counts ......................................... [RUN]
+10:03:40  18 of 59 PASS not_null_stg_loan_balance_loan_account_balance_id ................ [PASS in 0.09s]
+10:03:40  22 of 59 START test unique_stg_loan_balance_loan_account_balance_id ............ [RUN]
+10:03:40  20 of 59 PASS relationships_stg_loan_balance_loan_account_id__loan_account_id__ref_stg_loan_account_  [PASS in 0.08s]
+10:03:40  23 of 59 START snapshot snapshots.loan_account_snapshot ........................ [RUN]
+10:03:41  22 of 59 PASS unique_stg_loan_balance_loan_account_balance_id .................. [PASS in 0.09s]
+10:03:41  21 of 59 PASS staging_row_counts ............................................... [PASS in 0.10s]
+10:03:41  24 of 59 START sql table model analytics.fct_loan_transaction .................. [RUN]
+10:03:41  19 of 59 PASS not_null_stg_loan_balance_loan_account_id ........................ [PASS in 0.19s]
+10:03:41  25 of 59 START sql table model analytics.dim_date .............................. [RUN]
+10:03:41  26 of 59 START sql table model analytics.fct_loan_balance ...................... [RUN]
+10:03:41  24 of 59 OK created sql table model analytics.fct_loan_transaction ............. [SELECT 1475 in 0.20s]
+10:03:41  27 of 59 START test not_null_fct_loan_transaction_loan_account_id .............. [RUN]
+10:03:41  26 of 59 OK created sql table model analytics.fct_loan_balance ................. [SELECT 4657 in 0.19s]
+10:03:41  28 of 59 START test not_null_fct_loan_transaction_loan_account_transaction_id .. [RUN]
+10:03:41  23 of 59 OK snapshotted snapshots.loan_account_snapshot ........................ [INSERT 0 0 in 0.36s]
+10:03:41  29 of 59 START test not_null_fct_loan_transaction_transaction_amount_sek ....... [RUN]
+10:03:41  25 of 59 OK created sql table model analytics.dim_date ......................... [SELECT 17532 in 0.28s]
+10:03:41  27 of 59 PASS not_null_fct_loan_transaction_loan_account_id .................... [PASS in 0.11s]
+10:03:41  30 of 59 START test not_null_fct_loan_transaction_transaction_date_id .......... [RUN]
+10:03:41  31 of 59 START test unique_fct_loan_transaction_loan_account_transaction_id .... [RUN]
+10:03:41  28 of 59 PASS not_null_fct_loan_transaction_loan_account_transaction_id ........ [PASS in 0.09s]
+10:03:41  32 of 59 START test not_null_fct_loan_balance_balance_date_id .................. [RUN]
+10:03:41  29 of 59 PASS not_null_fct_loan_transaction_transaction_amount_sek ............. [PASS in 0.08s]
+10:03:41  33 of 59 START test not_null_fct_loan_balance_balance_sek ...................... [RUN]
+10:03:41  30 of 59 PASS not_null_fct_loan_transaction_transaction_date_id ................ [PASS in 0.10s]
+10:03:41  31 of 59 PASS unique_fct_loan_transaction_loan_account_transaction_id .......... [PASS in 0.10s]
+10:03:41  34 of 59 START test not_null_fct_loan_balance_loan_account_balance_id .......... [RUN]
+10:03:41  35 of 59 START test not_null_fct_loan_balance_loan_account_id .................. [RUN]
+10:03:41  32 of 59 PASS not_null_fct_loan_balance_balance_date_id ........................ [PASS in 0.10s]
+10:03:41  36 of 59 START test unique_fct_loan_balance_loan_account_balance_id ............ [RUN]
+10:03:41  33 of 59 PASS not_null_fct_loan_balance_balance_sek ............................ [PASS in 0.10s]
+10:03:41  37 of 59 START sql table model analytics.dim_loan_account ...................... [RUN]
+10:03:41  34 of 59 PASS not_null_fct_loan_balance_loan_account_balance_id ................ [PASS in 0.12s]
+10:03:41  38 of 59 START test not_null_dim_date_date_key ................................. [RUN]
+10:03:41  35 of 59 PASS not_null_fct_loan_balance_loan_account_id ........................ [PASS in 0.14s]
+10:03:41  36 of 59 PASS unique_fct_loan_balance_loan_account_balance_id .................. [PASS in 0.11s]
+10:03:41  39 of 59 START test not_null_dim_date_full_date ................................ [RUN]
+10:03:41  40 of 59 START test relationships_fct_loan_balance_balance_date_id__date_key__ref_dim_date_  [RUN]
+10:03:41  37 of 59 OK created sql table model analytics.dim_loan_account ................. [SELECT 499 in 0.14s]
+10:03:41  41 of 59 START test relationships_fct_loan_transaction_entry_date_id__date_key__ref_dim_date_  [RUN]
+10:03:41  39 of 59 PASS not_null_dim_date_full_date ...................................... [PASS in 0.09s]
+10:03:41  42 of 59 START test relationships_fct_loan_transaction_transaction_date_id__date_key__ref_dim_date_  [RUN]
+10:03:41  41 of 59 PASS relationships_fct_loan_transaction_entry_date_id__date_key__ref_dim_date_  [PASS in 0.07s]
+10:03:41  43 of 59 START test relationships_fct_loan_transaction_value_date_id__date_key__ref_dim_date_  [RUN]
+10:03:41  42 of 59 PASS relationships_fct_loan_transaction_transaction_date_id__date_key__ref_dim_date_  [PASS in 0.07s]
+10:03:41  44 of 59 START test unique_dim_date_date_key ................................... [RUN]
+10:03:41  38 of 59 PASS not_null_dim_date_date_key ....................................... [PASS in 0.20s]
+10:03:41  45 of 59 START test unique_dim_date_full_date .................................. [RUN]
+10:03:41  40 of 59 PASS relationships_fct_loan_balance_balance_date_id__date_key__ref_dim_date_  [PASS in 0.19s]
+10:03:41  46 of 59 START test account_current_version .................................... [RUN]
+10:03:41  43 of 59 PASS relationships_fct_loan_transaction_value_date_id__date_key__ref_dim_date_  [PASS in 0.08s]
+10:03:41  47 of 59 START test account_version_intervals .................................. [RUN]
+10:03:41  44 of 59 PASS unique_dim_date_date_key ......................................... [PASS in 0.08s]
+10:03:41  48 of 59 START test not_null_dim_loan_account_is_current ....................... [RUN]
+10:03:41  47 of 59 PASS account_version_intervals ........................................ [PASS in 0.07s]
+10:03:41  46 of 59 PASS account_current_version .......................................... [PASS in 0.07s]
+10:03:41  49 of 59 START test not_null_dim_loan_account_loan_account_id .................. [RUN]
+10:03:41  50 of 59 START test not_null_dim_loan_account_loan_account_key ................. [RUN]
+10:03:41  49 of 59 PASS not_null_dim_loan_account_loan_account_id ........................ [PASS in 0.06s]
+10:03:41  45 of 59 PASS unique_dim_date_full_date ........................................ [PASS in 0.17s]
+10:03:41  50 of 59 PASS not_null_dim_loan_account_loan_account_key ....................... [PASS in 0.06s]
+10:03:41  51 of 59 START test not_null_dim_loan_account_valid_from ....................... [RUN]
+10:03:41  52 of 59 START test unique_dim_loan_account_loan_account_key ................... [RUN]
+10:03:42  51 of 59 PASS not_null_dim_loan_account_valid_from ............................. [PASS in 0.06s]
+10:03:42  48 of 59 PASS not_null_dim_loan_account_is_current ............................. [PASS in 0.17s]
+10:03:42  52 of 59 PASS unique_dim_loan_account_loan_account_key ......................... [PASS in 0.18s]
+10:03:42  53 of 59 START sql table model analytics.dim_loan_account_identity ............. [RUN]
+10:03:42  53 of 59 OK created sql table model analytics.dim_loan_account_identity ........ [SELECT 499 in 0.18s]
+10:03:42  57 of 59 START test relationships_fct_loan_balance_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:03:42  56 of 59 START test relationships_dim_loan_account_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:03:42  55 of 59 START test not_null_dim_loan_account_identity_loan_account_id ......... [RUN]
+10:03:42  54 of 59 START test analytical_reconciliation .................................. [RUN]
+10:03:42  57 of 59 PASS relationships_fct_loan_balance_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.09s]
+10:03:42  55 of 59 PASS not_null_dim_loan_account_identity_loan_account_id ............... [PASS in 0.08s]
+10:03:42  58 of 59 START test relationships_fct_loan_transaction_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:03:42  59 of 59 START test unique_dim_loan_account_identity_loan_account_id ........... [RUN]
+10:03:42  58 of 59 PASS relationships_fct_loan_transaction_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.08s]
+10:03:42  59 of 59 PASS unique_dim_loan_account_identity_loan_account_id ................. [PASS in 0.07s]
+10:03:42  54 of 59 PASS analytical_reconciliation ........................................ [PASS in 0.17s]
+10:03:42  56 of 59 PASS relationships_dim_loan_account_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.20s]
+10:03:42  
+10:03:42  Finished running 1 snapshot, 5 table models, 50 data tests, 3 view models in 0 hours 0 minutes and 2.73 seconds (2.73s).
+10:03:42  
+10:03:42  Completed successfully
+10:03:42  
+10:03:42  Done. PASS=59 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=59
+10:03:42  [WARNING][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- EnvironmentVariableNamespaceDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+Pipeline completed successfully.
+(.venv) PS C:\Projects\loan_portfolio> python scripts/verify_pipeline.py
+PostgreSQL password: 
+Isolated verification database: loan_portfolio_verify_145b35842db3
+raw.loan_account: input=499, inserted/updated=499, stored=499
+raw.loan_balance: input=4657, inserted/updated=4657, stored=4657
+raw.loan_transaction: input=1475, inserted/updated=1475, stored=1475
+10:04:38  Running with dbt=1.12.7
+10:04:38  [WARNING][EnvironmentVariableNamespaceDeprecation]: Deprecated
+functionality
+Found custom environment variable `DBT_ENGINE_MANAGE_STATE` in the environment.
+The prefix `DBT_ENGINE` is reserved for dbt engine environment variables. Custom
+environment variables with the prefix `DBT_ENGINE` may cause collisions and
+runtime errors.
+10:04:38  State adapter: dbt-state v2.69.2 is disabled
+10:04:38  Registered adapter: postgres=1.11.0
+10:04:39  Unable to do partial parsing because profile has changed
+10:04:41  Found 8 models, 1 snapshot, 50 data tests, 3 sources, 481 macros
+10:04:41  
+10:04:41  Concurrency: 4 threads (target='dev')
+10:04:41  
+10:04:41  3 of 59 START sql view model cleansed.stg_loan_transaction ..................... [RUN]
+10:04:41  2 of 59 START sql view model cleansed.stg_loan_balance ......................... [RUN]
+10:04:41  1 of 59 START sql view model cleansed.stg_loan_account ......................... [RUN]
+10:04:41  3 of 59 OK created sql view model cleansed.stg_loan_transaction ................ [CREATE VIEW in 0.17s]
+10:04:41  1 of 59 OK created sql view model cleansed.stg_loan_account .................... [CREATE VIEW in 0.15s]
+10:04:41  2 of 59 OK created sql view model cleansed.stg_loan_balance .................... [CREATE VIEW in 0.16s]
+10:04:41  6 of 59 START test not_null_stg_loan_transaction_transaction_amount_sek ........ [RUN]
+10:04:41  5 of 59 START test not_null_stg_loan_transaction_loan_account_transaction_id ... [RUN]
+10:04:41  4 of 59 START test not_null_stg_loan_transaction_loan_account_id ............... [RUN]
+10:04:41  7 of 59 START test not_null_stg_loan_transaction_transaction_date_id ........... [RUN]
+10:04:41  7 of 59 PASS not_null_stg_loan_transaction_transaction_date_id ................. [PASS in 0.10s]
+10:04:41  8 of 59 START test unique_stg_loan_transaction_loan_account_transaction_id ..... [RUN]
+10:04:41  6 of 59 PASS not_null_stg_loan_transaction_transaction_amount_sek .............. [PASS in 0.11s]
+10:04:41  4 of 59 PASS not_null_stg_loan_transaction_loan_account_id ..................... [PASS in 0.12s]
+10:04:41  9 of 59 START test account_date_consistency .................................... [RUN]
+10:04:41  10 of 59 START test not_null_stg_loan_account_loan_account_id .................. [RUN]
+10:04:41  8 of 59 PASS unique_stg_loan_transaction_loan_account_transaction_id ........... [PASS in 0.08s]
+10:04:41  11 of 59 START test not_null_stg_loan_account_open_date ........................ [RUN]
+10:04:41  9 of 59 PASS account_date_consistency .......................................... [PASS in 0.08s]
+10:04:41  10 of 59 PASS not_null_stg_loan_account_loan_account_id ........................ [PASS in 0.08s]
+10:04:41  12 of 59 START test not_null_stg_loan_account_open_date_id ..................... [RUN]
+10:04:41  13 of 59 START test relationships_stg_loan_transaction_loan_account_id__loan_account_id__ref_stg_loan_account_  [RUN]
+10:04:41  5 of 59 PASS not_null_stg_loan_transaction_loan_account_transaction_id ......... [PASS in 0.24s]
+10:04:41  14 of 59 START test unique_stg_loan_account_loan_account_id .................... [RUN]
+10:04:41  12 of 59 PASS not_null_stg_loan_account_open_date_id ........................... [PASS in 0.08s]
+10:04:41  15 of 59 START test balance_grain .............................................. [RUN]
+10:04:42  15 of 59 PASS balance_grain .................................................... [PASS in 0.05s]
+10:04:42  16 of 59 START test not_null_stg_loan_balance_balance_date_id .................. [RUN]
+10:04:42  11 of 59 PASS not_null_stg_loan_account_open_date .............................. [PASS in 0.17s]
+10:04:42  17 of 59 START test not_null_stg_loan_balance_balance_sek ...................... [RUN]
+10:04:42  13 of 59 PASS relationships_stg_loan_transaction_loan_account_id__loan_account_id__ref_stg_loan_account_  [PASS in 0.19s]
+10:04:42  16 of 59 PASS not_null_stg_loan_balance_balance_date_id ........................ [PASS in 0.06s]
+10:04:42  18 of 59 START test not_null_stg_loan_balance_loan_account_balance_id .......... [RUN]
+10:04:42  19 of 59 START test not_null_stg_loan_balance_loan_account_id .................. [RUN]
+10:04:42  14 of 59 PASS unique_stg_loan_account_loan_account_id .......................... [PASS in 0.20s]
+10:04:42  17 of 59 PASS not_null_stg_loan_balance_balance_sek ............................ [PASS in 0.09s]
+10:04:42  20 of 59 START test relationships_stg_loan_balance_loan_account_id__loan_account_id__ref_stg_loan_account_  [RUN]
+10:04:42  21 of 59 START test staging_row_counts ......................................... [RUN]
+10:04:42  19 of 59 PASS not_null_stg_loan_balance_loan_account_id ........................ [PASS in 0.10s]
+10:04:42  22 of 59 START test unique_stg_loan_balance_loan_account_balance_id ............ [RUN]
+10:04:42  18 of 59 PASS not_null_stg_loan_balance_loan_account_balance_id ................ [PASS in 0.23s]
+10:04:42  23 of 59 START sql table model analytics.fct_loan_transaction .................. [RUN]
+10:04:42  21 of 59 PASS staging_row_counts ............................................... [PASS in 0.20s]
+10:04:42  22 of 59 PASS unique_stg_loan_balance_loan_account_balance_id .................. [PASS in 0.17s]
+10:04:42  24 of 59 START snapshot snapshots.loan_account_snapshot ........................ [RUN]
+10:04:42  20 of 59 PASS relationships_stg_loan_balance_loan_account_id__loan_account_id__ref_stg_loan_account_  [PASS in 0.23s]
+10:04:42  25 of 59 START sql table model analytics.fct_loan_balance ...................... [RUN]
+10:04:42  26 of 59 START sql table model analytics.dim_date .............................. [RUN]
+10:04:42  23 of 59 OK created sql table model analytics.fct_loan_transaction ............. [SELECT 1475 in 0.15s]
+10:04:42  27 of 59 START test not_null_fct_loan_transaction_loan_account_id .............. [RUN]
+10:04:42  24 of 59 OK snapshotted snapshots.loan_account_snapshot ........................ [SELECT 499 in 0.16s]
+10:04:42  28 of 59 START test not_null_fct_loan_transaction_loan_account_transaction_id .. [RUN]
+10:04:42  27 of 59 PASS not_null_fct_loan_transaction_loan_account_id .................... [PASS in 0.08s]
+10:04:42  29 of 59 START test not_null_fct_loan_transaction_transaction_amount_sek ....... [RUN]
+10:04:42  25 of 59 OK created sql table model analytics.fct_loan_balance ................. [SELECT 4657 in 0.21s]
+10:04:42  30 of 59 START test not_null_fct_loan_transaction_transaction_date_id .......... [RUN]
+10:04:42  28 of 59 PASS not_null_fct_loan_transaction_loan_account_transaction_id ........ [PASS in 0.09s]
+10:04:42  31 of 59 START test unique_fct_loan_transaction_loan_account_transaction_id .... [RUN]
+10:04:42  29 of 59 PASS not_null_fct_loan_transaction_transaction_amount_sek ............. [PASS in 0.09s]
+10:04:42  32 of 59 START sql table model analytics.dim_loan_account ...................... [RUN]
+10:04:42  26 of 59 OK created sql table model analytics.dim_date ......................... [SELECT 17532 in 0.27s]
+10:04:42  33 of 59 START test not_null_fct_loan_balance_balance_date_id .................. [RUN]
+10:04:42  31 of 59 PASS unique_fct_loan_transaction_loan_account_transaction_id .......... [PASS in 0.07s]
+10:04:42  34 of 59 START test not_null_fct_loan_balance_balance_sek ...................... [RUN]
+10:04:42  33 of 59 PASS not_null_fct_loan_balance_balance_date_id ........................ [PASS in 0.08s]
+10:04:42  35 of 59 START test not_null_fct_loan_balance_loan_account_balance_id .......... [RUN]
+10:04:42  32 of 59 OK created sql table model analytics.dim_loan_account ................. [SELECT 499 in 0.12s]
+10:04:42  36 of 59 START test not_null_fct_loan_balance_loan_account_id .................. [RUN]
+10:04:42  30 of 59 PASS not_null_fct_loan_transaction_transaction_date_id ................ [PASS in 0.20s]
+10:04:42  34 of 59 PASS not_null_fct_loan_balance_balance_sek ............................ [PASS in 0.09s]
+10:04:42  37 of 59 START test unique_fct_loan_balance_loan_account_balance_id ............ [RUN]
+10:04:42  38 of 59 START test not_null_dim_date_date_key ................................. [RUN]
+10:04:42  35 of 59 PASS not_null_fct_loan_balance_loan_account_balance_id ................ [PASS in 0.08s]
+10:04:42  39 of 59 START test not_null_dim_date_full_date ................................ [RUN]
+10:04:42  36 of 59 PASS not_null_fct_loan_balance_loan_account_id ........................ [PASS in 0.10s]
+10:04:42  40 of 59 START test relationships_fct_loan_balance_balance_date_id__date_key__ref_dim_date_  [RUN]
+10:04:42  38 of 59 PASS not_null_dim_date_date_key ....................................... [PASS in 0.10s]
+10:04:42  37 of 59 PASS unique_fct_loan_balance_loan_account_balance_id .................. [PASS in 0.11s]
+10:04:42  39 of 59 PASS not_null_dim_date_full_date ...................................... [PASS in 0.07s]
+10:04:42  41 of 59 START test relationships_fct_loan_transaction_entry_date_id__date_key__ref_dim_date_  [RUN]
+10:04:42  42 of 59 START test relationships_fct_loan_transaction_transaction_date_id__date_key__ref_dim_date_  [RUN]
+10:04:42  43 of 59 START test relationships_fct_loan_transaction_value_date_id__date_key__ref_dim_date_  [RUN]
+10:04:42  40 of 59 PASS relationships_fct_loan_balance_balance_date_id__date_key__ref_dim_date_  [PASS in 0.08s]
+10:04:42  44 of 59 START test unique_dim_date_date_key ................................... [RUN]
+10:04:43  42 of 59 PASS relationships_fct_loan_transaction_transaction_date_id__date_key__ref_dim_date_  [PASS in 0.10s]
+10:04:43  41 of 59 PASS relationships_fct_loan_transaction_entry_date_id__date_key__ref_dim_date_  [PASS in 0.11s]
+10:04:43  45 of 59 START test unique_dim_date_full_date .................................. [RUN]
+10:04:43  46 of 59 START test account_current_version .................................... [RUN]
+10:04:43  43 of 59 PASS relationships_fct_loan_transaction_value_date_id__date_key__ref_dim_date_  [PASS in 0.11s]
+10:04:43  47 of 59 START test account_version_intervals .................................. [RUN]
+10:04:43  47 of 59 PASS account_version_intervals ........................................ [PASS in 0.11s]
+10:04:43  46 of 59 PASS account_current_version .......................................... [PASS in 0.12s]
+10:04:43  48 of 59 START test not_null_dim_loan_account_is_current ....................... [RUN]
+10:04:43  44 of 59 PASS unique_dim_date_date_key ......................................... [PASS in 0.19s]
+10:04:43  49 of 59 START test not_null_dim_loan_account_loan_account_id .................. [RUN]
+10:04:43  50 of 59 START test not_null_dim_loan_account_loan_account_key ................. [RUN]
+10:04:43  49 of 59 PASS not_null_dim_loan_account_loan_account_id ........................ [PASS in 0.08s]
+10:04:43  48 of 59 PASS not_null_dim_loan_account_is_current ............................. [PASS in 0.09s]
+10:04:43  51 of 59 START test not_null_dim_loan_account_valid_from ....................... [RUN]
+10:04:43  50 of 59 PASS not_null_dim_loan_account_loan_account_key ....................... [PASS in 0.07s]
+10:04:43  52 of 59 START test unique_dim_loan_account_loan_account_key ................... [RUN]
+10:04:43  45 of 59 PASS unique_dim_date_full_date ........................................ [PASS in 0.25s]
+10:04:43  51 of 59 PASS not_null_dim_loan_account_valid_from ............................. [PASS in 0.07s]
+10:04:43  52 of 59 PASS unique_dim_loan_account_loan_account_key ......................... [PASS in 0.06s]
+10:04:43  53 of 59 START sql table model analytics.dim_loan_account_identity ............. [RUN]
+10:04:43  53 of 59 OK created sql table model analytics.dim_loan_account_identity ........ [SELECT 499 in 0.06s]
+10:04:43  54 of 59 START test analytical_reconciliation .................................. [RUN]
+10:04:43  56 of 59 START test relationships_dim_loan_account_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:04:43  55 of 59 START test not_null_dim_loan_account_identity_loan_account_id ......... [RUN]
+10:04:43  57 of 59 START test relationships_fct_loan_balance_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:04:43  56 of 59 PASS relationships_dim_loan_account_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.11s]
+10:04:43  55 of 59 PASS not_null_dim_loan_account_identity_loan_account_id ............... [PASS in 0.11s]
+10:04:43  57 of 59 PASS relationships_fct_loan_balance_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.11s]
+10:04:43  58 of 59 START test relationships_fct_loan_transaction_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:04:43  59 of 59 START test unique_dim_loan_account_identity_loan_account_id ........... [RUN]
+10:04:43  54 of 59 PASS analytical_reconciliation ........................................ [PASS in 0.18s]
+10:04:43  58 of 59 PASS relationships_fct_loan_transaction_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.08s]
+10:04:43  59 of 59 PASS unique_dim_loan_account_identity_loan_account_id ................. [PASS in 0.06s]
+10:04:43  
+10:04:43  Finished running 1 snapshot, 5 table models, 50 data tests, 3 view models in 0 hours 0 minutes and 2.67 seconds (2.67s).
+10:04:43  
+10:04:43  Completed successfully
+10:04:43  
+10:04:43  Done. PASS=59 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=59
+10:04:43  [WARNING][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- EnvironmentVariableNamespaceDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+raw.loan_account: input=499, inserted/updated=0, stored=499
+raw.loan_balance: input=4657, inserted/updated=0, stored=4657
+raw.loan_transaction: input=1475, inserted/updated=0, stored=1475
+10:04:47  Running with dbt=1.12.7
+10:04:47  [WARNING][EnvironmentVariableNamespaceDeprecation]: Deprecated
+functionality
+Found custom environment variable `DBT_ENGINE_MANAGE_STATE` in the environment.
+The prefix `DBT_ENGINE` is reserved for dbt engine environment variables. Custom
+environment variables with the prefix `DBT_ENGINE` may cause collisions and
+runtime errors.
+10:04:47  State adapter: dbt-state v2.69.2 is disabled
+10:04:47  Registered adapter: postgres=1.11.0
+10:04:48  Found 8 models, 1 snapshot, 50 data tests, 3 sources, 481 macros
+10:04:48  
+10:04:48  Concurrency: 4 threads (target='dev')
+10:04:48  
+10:04:49  1 of 59 START sql view model cleansed.stg_loan_account ......................... [RUN]
+10:04:49  2 of 59 START sql view model cleansed.stg_loan_balance ......................... [RUN]
+10:04:49  3 of 59 START sql view model cleansed.stg_loan_transaction ..................... [RUN]
+10:04:49  1 of 59 OK created sql view model cleansed.stg_loan_account .................... [CREATE VIEW in 0.17s]
+10:04:49  2 of 59 OK created sql view model cleansed.stg_loan_balance .................... [CREATE VIEW in 0.18s]
+10:04:49  3 of 59 OK created sql view model cleansed.stg_loan_transaction ................ [CREATE VIEW in 0.18s]
+10:04:49  6 of 59 START test not_null_stg_loan_account_open_date ......................... [RUN]
+10:04:49  4 of 59 START test account_date_consistency .................................... [RUN]
+10:04:49  5 of 59 START test not_null_stg_loan_account_loan_account_id ................... [RUN]
+10:04:49  7 of 59 START test not_null_stg_loan_account_open_date_id ...................... [RUN]
+10:04:49  6 of 59 PASS not_null_stg_loan_account_open_date ............................... [PASS in 0.12s]
+10:04:49  8 of 59 START test unique_stg_loan_account_loan_account_id ..................... [RUN]
+10:04:49  4 of 59 PASS account_date_consistency .......................................... [PASS in 0.15s]
+10:04:49  5 of 59 PASS not_null_stg_loan_account_loan_account_id ......................... [PASS in 0.15s]
+10:04:49  7 of 59 PASS not_null_stg_loan_account_open_date_id ............................ [PASS in 0.15s]
+10:04:49  9 of 59 START test balance_grain ............................................... [RUN]
+10:04:49  10 of 59 START test not_null_stg_loan_balance_balance_date_id .................. [RUN]
+10:04:49  11 of 59 START test not_null_stg_loan_balance_balance_sek ...................... [RUN]
+10:04:49  8 of 59 PASS unique_stg_loan_account_loan_account_id ........................... [PASS in 0.13s]
+10:04:49  12 of 59 START test not_null_stg_loan_balance_loan_account_balance_id .......... [RUN]
+10:04:49  11 of 59 PASS not_null_stg_loan_balance_balance_sek ............................ [PASS in 0.14s]
+10:04:49  10 of 59 PASS not_null_stg_loan_balance_balance_date_id ........................ [PASS in 0.15s]
+10:04:49  13 of 59 START test not_null_stg_loan_balance_loan_account_id .................. [RUN]
+10:04:49  9 of 59 PASS balance_grain ..................................................... [PASS in 0.16s]
+10:04:49  14 of 59 START test relationships_stg_loan_balance_loan_account_id__loan_account_id__ref_stg_loan_account_  [RUN]
+10:04:49  15 of 59 START test unique_stg_loan_balance_loan_account_balance_id ............ [RUN]
+10:04:49  12 of 59 PASS not_null_stg_loan_balance_loan_account_balance_id ................ [PASS in 0.09s]
+10:04:49  16 of 59 START test not_null_stg_loan_transaction_loan_account_id .............. [RUN]
+10:04:49  15 of 59 PASS unique_stg_loan_balance_loan_account_balance_id .................. [PASS in 0.07s]
+10:04:49  17 of 59 START test not_null_stg_loan_transaction_loan_account_transaction_id .. [RUN]
+10:04:49  17 of 59 PASS not_null_stg_loan_transaction_loan_account_transaction_id ........ [PASS in 0.05s]
+10:04:49  18 of 59 START test not_null_stg_loan_transaction_transaction_amount_sek ....... [RUN]
+10:04:49  13 of 59 PASS not_null_stg_loan_balance_loan_account_id ........................ [PASS in 0.20s]
+10:04:49  19 of 59 START test not_null_stg_loan_transaction_transaction_date_id .......... [RUN]
+10:04:49  14 of 59 PASS relationships_stg_loan_balance_loan_account_id__loan_account_id__ref_stg_loan_account_  [PASS in 0.21s]
+10:04:49  20 of 59 START test relationships_stg_loan_transaction_loan_account_id__loan_account_id__ref_stg_loan_account_  [RUN]
+10:04:49  16 of 59 PASS not_null_stg_loan_transaction_loan_account_id .................... [PASS in 0.19s]
+10:04:49  18 of 59 PASS not_null_stg_loan_transaction_transaction_amount_sek ............. [PASS in 0.08s]
+10:04:49  21 of 59 START test staging_row_counts ......................................... [RUN]
+10:04:49  22 of 59 START test unique_stg_loan_transaction_loan_account_transaction_id .... [RUN]
+10:04:49  19 of 59 PASS not_null_stg_loan_transaction_transaction_date_id ................ [PASS in 0.10s]
+10:04:49  23 of 59 START snapshot snapshots.loan_account_snapshot ........................ [RUN]
+10:04:49  20 of 59 PASS relationships_stg_loan_transaction_loan_account_id__loan_account_id__ref_stg_loan_account_  [PASS in 0.10s]
+10:04:49  24 of 59 START sql table model analytics.fct_loan_balance ...................... [RUN]
+10:04:49  21 of 59 PASS staging_row_counts ............................................... [PASS in 0.12s]
+10:04:49  22 of 59 PASS unique_stg_loan_transaction_loan_account_transaction_id .......... [PASS in 0.12s]
+10:04:49  25 of 59 START sql table model analytics.dim_date .............................. [RUN]
+10:04:49  26 of 59 START sql table model analytics.fct_loan_transaction .................. [RUN]
+10:04:50  24 of 59 OK created sql table model analytics.fct_loan_balance ................. [SELECT 4657 in 0.25s]
+10:04:50  27 of 59 START test not_null_fct_loan_balance_balance_date_id .................. [RUN]
+10:04:50  25 of 59 OK created sql table model analytics.dim_date ......................... [SELECT 17532 in 0.25s]
+10:04:50  26 of 59 OK created sql table model analytics.fct_loan_transaction ............. [SELECT 1475 in 0.24s]
+10:04:50  28 of 59 START test not_null_fct_loan_balance_balance_sek ...................... [RUN]
+10:04:50  29 of 59 START test not_null_fct_loan_balance_loan_account_balance_id .......... [RUN]
+10:04:50  23 of 59 OK snapshotted snapshots.loan_account_snapshot ........................ [INSERT 0 0 in 0.38s]
+10:04:50  30 of 59 START test not_null_fct_loan_balance_loan_account_id .................. [RUN]
+10:04:50  27 of 59 PASS not_null_fct_loan_balance_balance_date_id ........................ [PASS in 0.10s]
+10:04:50  31 of 59 START test unique_fct_loan_balance_loan_account_balance_id ............ [RUN]
+10:04:50  28 of 59 PASS not_null_fct_loan_balance_balance_sek ............................ [PASS in 0.10s]
+10:04:50  29 of 59 PASS not_null_fct_loan_balance_loan_account_balance_id ................ [PASS in 0.09s]
+10:04:50  32 of 59 START test not_null_dim_date_date_key ................................. [RUN]
+10:04:50  33 of 59 START test not_null_dim_date_full_date ................................ [RUN]
+10:04:50  30 of 59 PASS not_null_fct_loan_balance_loan_account_id ........................ [PASS in 0.09s]
+10:04:50  34 of 59 START test relationships_fct_loan_balance_balance_date_id__date_key__ref_dim_date_  [RUN]
+10:04:50  32 of 59 PASS not_null_dim_date_date_key ....................................... [PASS in 0.10s]
+10:04:50  33 of 59 PASS not_null_dim_date_full_date ...................................... [PASS in 0.10s]
+10:04:50  35 of 59 START test unique_dim_date_date_key ................................... [RUN]
+10:04:50  36 of 59 START test unique_dim_date_full_date .................................. [RUN]
+10:04:50  34 of 59 PASS relationships_fct_loan_balance_balance_date_id__date_key__ref_dim_date_  [PASS in 0.08s]
+10:04:50  37 of 59 START test not_null_fct_loan_transaction_loan_account_id .............. [RUN]
+10:04:50  31 of 59 PASS unique_fct_loan_balance_loan_account_balance_id .................. [PASS in 0.17s]
+10:04:50  38 of 59 START test not_null_fct_loan_transaction_loan_account_transaction_id .. [RUN]
+10:04:50  37 of 59 PASS not_null_fct_loan_transaction_loan_account_id .................... [PASS in 0.08s]
+10:04:50  39 of 59 START test not_null_fct_loan_transaction_transaction_amount_sek ....... [RUN]
+10:04:50  35 of 59 PASS unique_dim_date_date_key ......................................... [PASS in 0.10s]
+10:04:50  36 of 59 PASS unique_dim_date_full_date ........................................ [PASS in 0.10s]
+10:04:50  40 of 59 START test not_null_fct_loan_transaction_transaction_date_id .......... [RUN]
+10:04:50  41 of 59 START test relationships_fct_loan_transaction_entry_date_id__date_key__ref_dim_date_  [RUN]
+10:04:50  38 of 59 PASS not_null_fct_loan_transaction_loan_account_transaction_id ........ [PASS in 0.12s]
+10:04:50  42 of 59 START test relationships_fct_loan_transaction_transaction_date_id__date_key__ref_dim_date_  [RUN]
+10:04:50  40 of 59 PASS not_null_fct_loan_transaction_transaction_date_id ................ [PASS in 0.10s]
+10:04:50  39 of 59 PASS not_null_fct_loan_transaction_transaction_amount_sek ............. [PASS in 0.15s]
+10:04:50  43 of 59 START test relationships_fct_loan_transaction_value_date_id__date_key__ref_dim_date_  [RUN]
+10:04:50  44 of 59 START test unique_fct_loan_transaction_loan_account_transaction_id .... [RUN]
+10:04:50  42 of 59 PASS relationships_fct_loan_transaction_transaction_date_id__date_key__ref_dim_date_  [PASS in 0.10s]
+10:04:50  41 of 59 PASS relationships_fct_loan_transaction_entry_date_id__date_key__ref_dim_date_  [PASS in 0.12s]
+10:04:50  45 of 59 START sql table model analytics.dim_loan_account ...................... [RUN]
+10:04:50  44 of 59 PASS unique_fct_loan_transaction_loan_account_transaction_id .......... [PASS in 0.09s]
+10:04:50  43 of 59 PASS relationships_fct_loan_transaction_value_date_id__date_key__ref_dim_date_  [PASS in 0.09s]
+10:04:50  45 of 59 OK created sql table model analytics.dim_loan_account ................. [SELECT 499 in 0.08s]
+10:04:50  47 of 59 START test account_version_intervals .................................. [RUN]
+10:04:50  48 of 59 START test not_null_dim_loan_account_is_current ....................... [RUN]
+10:04:50  49 of 59 START test not_null_dim_loan_account_loan_account_id .................. [RUN]
+10:04:50  46 of 59 START test account_current_version .................................... [RUN]
+10:04:50  49 of 59 PASS not_null_dim_loan_account_loan_account_id ........................ [PASS in 0.09s]
+10:04:50  48 of 59 PASS not_null_dim_loan_account_is_current ............................. [PASS in 0.09s]
+10:04:50  47 of 59 PASS account_version_intervals ........................................ [PASS in 0.09s]
+10:04:50  50 of 59 START test not_null_dim_loan_account_loan_account_key ................. [RUN]
+10:04:50  51 of 59 START test not_null_dim_loan_account_valid_from ....................... [RUN]
+10:04:50  52 of 59 START test unique_dim_loan_account_loan_account_key ................... [RUN]
+10:04:50  50 of 59 PASS not_null_dim_loan_account_loan_account_key ....................... [PASS in 0.08s]
+10:04:50  51 of 59 PASS not_null_dim_loan_account_valid_from ............................. [PASS in 0.08s]
+10:04:50  52 of 59 PASS unique_dim_loan_account_loan_account_key ......................... [PASS in 0.08s]
+10:04:51  46 of 59 PASS account_current_version .......................................... [PASS in 0.21s]
+10:04:51  53 of 59 START sql table model analytics.dim_loan_account_identity ............. [RUN]
+10:04:51  53 of 59 OK created sql table model analytics.dim_loan_account_identity ........ [SELECT 499 in 0.07s]
+10:04:51  56 of 59 START test relationships_dim_loan_account_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:04:51  55 of 59 START test not_null_dim_loan_account_identity_loan_account_id ......... [RUN]
+10:04:51  54 of 59 START test analytical_reconciliation .................................. [RUN]
+10:04:51  57 of 59 START test relationships_fct_loan_balance_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:04:51  56 of 59 PASS relationships_dim_loan_account_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.10s]
+10:04:51  57 of 59 PASS relationships_fct_loan_balance_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.07s]
+10:04:51  58 of 59 START test relationships_fct_loan_transaction_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:04:51  59 of 59 START test unique_dim_loan_account_identity_loan_account_id ........... [RUN]
+10:04:51  58 of 59 PASS relationships_fct_loan_transaction_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.07s]
+10:04:51  54 of 59 PASS analytical_reconciliation ........................................ [PASS in 0.16s]
+10:04:51  55 of 59 PASS not_null_dim_loan_account_identity_loan_account_id ............... [PASS in 0.19s]
+10:04:51  59 of 59 PASS unique_dim_loan_account_identity_loan_account_id ................. [PASS in 0.17s]
+10:04:51  
+10:04:51  Finished running 1 snapshot, 5 table models, 50 data tests, 3 view models in 0 hours 0 minutes and 2.92 seconds (2.92s).
+10:04:51  
+10:04:51  Completed successfully
+10:04:51  
+10:04:51  Done. PASS=59 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=59
+10:04:51  [WARNING][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- EnvironmentVariableNamespaceDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+PASS: all 12 relations have identical row counts and content hashes.
+10:04:55  Running with dbt=1.12.7
+10:04:55  [WARNING][EnvironmentVariableNamespaceDeprecation]: Deprecated
+functionality
+Found custom environment variable `DBT_ENGINE_MANAGE_STATE` in the environment.
+The prefix `DBT_ENGINE` is reserved for dbt engine environment variables. Custom
+environment variables with the prefix `DBT_ENGINE` may cause collisions and
+runtime errors.
+10:04:55  State adapter: dbt-state v2.69.2 is disabled
+10:04:55  Registered adapter: postgres=1.11.0
+10:04:56  Found 8 models, 1 snapshot, 50 data tests, 3 sources, 481 macros
+10:04:56  
+10:04:56  Concurrency: 4 threads (target='dev')
+10:04:56  
+10:04:56  1 of 59 START sql view model cleansed.stg_loan_account ......................... [RUN]
+10:04:56  3 of 59 START sql view model cleansed.stg_loan_transaction ..................... [RUN]
+10:04:56  2 of 59 START sql view model cleansed.stg_loan_balance ......................... [RUN]
+10:04:56  3 of 59 OK created sql view model cleansed.stg_loan_transaction ................ [CREATE VIEW in 0.15s]
+10:04:56  1 of 59 OK created sql view model cleansed.stg_loan_account .................... [CREATE VIEW in 0.17s]
+10:04:56  5 of 59 START test not_null_stg_loan_account_loan_account_id ................... [RUN]
+10:04:56  4 of 59 START test account_date_consistency .................................... [RUN]
+10:04:56  6 of 59 START test not_null_stg_loan_account_open_date ......................... [RUN]
+10:04:56  2 of 59 OK created sql view model cleansed.stg_loan_balance .................... [CREATE VIEW in 0.22s]
+10:04:56  7 of 59 START test not_null_stg_loan_account_open_date_id ...................... [RUN]
+10:04:56  6 of 59 PASS not_null_stg_loan_account_open_date ............................... [PASS in 0.10s]
+10:04:56  8 of 59 START test not_null_stg_loan_transaction_loan_account_id ............... [RUN]
+10:04:56  7 of 59 PASS not_null_stg_loan_account_open_date_id ............................ [PASS in 0.06s]
+10:04:56  9 of 59 START test not_null_stg_loan_transaction_loan_account_transaction_id ... [RUN]
+10:04:56  8 of 59 PASS not_null_stg_loan_transaction_loan_account_id ..................... [PASS in 0.06s]
+10:04:56  10 of 59 START test not_null_stg_loan_transaction_transaction_amount_sek ....... [RUN]
+10:04:56  5 of 59 PASS not_null_stg_loan_account_loan_account_id ......................... [PASS in 0.22s]
+10:04:56  4 of 59 PASS account_date_consistency .......................................... [PASS in 0.22s]
+10:04:56  11 of 59 START test not_null_stg_loan_transaction_transaction_date_id .......... [RUN]
+10:04:56  12 of 59 START test relationships_stg_loan_transaction_loan_account_id__loan_account_id__ref_stg_loan_account_  [RUN]
+10:04:56  10 of 59 PASS not_null_stg_loan_transaction_transaction_amount_sek ............. [PASS in 0.08s]
+10:04:56  13 of 59 START test unique_stg_loan_account_loan_account_id .................... [RUN]
+10:04:56  9 of 59 PASS not_null_stg_loan_transaction_loan_account_transaction_id ......... [PASS in 0.16s]
+10:04:56  14 of 59 START test unique_stg_loan_transaction_loan_account_transaction_id .... [RUN]
+10:04:56  13 of 59 PASS unique_stg_loan_account_loan_account_id .......................... [PASS in 0.06s]
+10:04:56  15 of 59 START test balance_grain .............................................. [RUN]
+10:04:57  11 of 59 PASS not_null_stg_loan_transaction_transaction_date_id ................ [PASS in 0.20s]
+10:04:57  16 of 59 START test not_null_stg_loan_balance_balance_date_id .................. [RUN]
+10:04:57  12 of 59 PASS relationships_stg_loan_transaction_loan_account_id__loan_account_id__ref_stg_loan_account_  [PASS in 0.21s]
+10:04:57  17 of 59 START test not_null_stg_loan_balance_balance_sek ...................... [RUN]
+10:04:57  14 of 59 PASS unique_stg_loan_transaction_loan_account_transaction_id .......... [PASS in 0.18s]
+10:04:57  15 of 59 PASS balance_grain .................................................... [PASS in 0.19s]
+10:04:57  18 of 59 START test not_null_stg_loan_balance_loan_account_balance_id .......... [RUN]
+10:04:57  19 of 59 START test not_null_stg_loan_balance_loan_account_id .................. [RUN]
+10:04:57  17 of 59 PASS not_null_stg_loan_balance_balance_sek ............................ [PASS in 0.11s]
+10:04:57  20 of 59 START test relationships_stg_loan_balance_loan_account_id__loan_account_id__ref_stg_loan_account_  [RUN]
+10:04:57  16 of 59 PASS not_null_stg_loan_balance_balance_date_id ........................ [PASS in 0.18s]
+10:04:57  21 of 59 START test staging_row_counts ......................................... [RUN]
+10:04:57  19 of 59 PASS not_null_stg_loan_balance_loan_account_id ........................ [PASS in 0.10s]
+10:04:57  18 of 59 PASS not_null_stg_loan_balance_loan_account_balance_id ................ [PASS in 0.10s]
+10:04:57  22 of 59 START test unique_stg_loan_balance_loan_account_balance_id ............ [RUN]
+10:04:57  23 of 59 START snapshot snapshots.loan_account_snapshot ........................ [RUN]
+10:04:57  20 of 59 PASS relationships_stg_loan_balance_loan_account_id__loan_account_id__ref_stg_loan_account_  [PASS in 0.08s]
+10:04:57  24 of 59 START sql table model analytics.fct_loan_transaction .................. [RUN]
+10:04:57  21 of 59 PASS staging_row_counts ............................................... [PASS in 0.13s]
+10:04:57  22 of 59 PASS unique_stg_loan_balance_loan_account_balance_id .................. [PASS in 0.14s]
+10:04:57  25 of 59 START sql table model analytics.dim_date .............................. [RUN]
+10:04:57  26 of 59 START sql table model analytics.fct_loan_balance ...................... [RUN]
+10:04:57  24 of 59 OK created sql table model analytics.fct_loan_transaction ............. [SELECT 1475 in 0.23s]
+10:04:57  27 of 59 START test not_null_fct_loan_transaction_loan_account_id .............. [RUN]
+10:04:57  26 of 59 OK created sql table model analytics.fct_loan_balance ................. [SELECT 4657 in 0.16s]
+10:04:57  28 of 59 START test not_null_fct_loan_transaction_loan_account_transaction_id .. [RUN]
+10:04:57  27 of 59 PASS not_null_fct_loan_transaction_loan_account_id .................... [PASS in 0.10s]
+10:04:57  29 of 59 START test not_null_fct_loan_transaction_transaction_amount_sek ....... [RUN]
+10:04:57  25 of 59 OK created sql table model analytics.dim_date ......................... [SELECT 17532 in 0.25s]
+10:04:57  30 of 59 START test not_null_fct_loan_transaction_transaction_date_id .......... [RUN]
+10:04:57  23 of 59 OK snapshotted snapshots.loan_account_snapshot ........................ [INSERT 0 1 in 0.40s]
+10:04:57  31 of 59 START test unique_fct_loan_transaction_loan_account_transaction_id .... [RUN]
+10:04:57  28 of 59 PASS not_null_fct_loan_transaction_loan_account_transaction_id ........ [PASS in 0.11s]
+10:04:57  32 of 59 START test not_null_fct_loan_balance_balance_date_id .................. [RUN]
+10:04:57  29 of 59 PASS not_null_fct_loan_transaction_transaction_amount_sek ............. [PASS in 0.08s]
+10:04:57  33 of 59 START test not_null_fct_loan_balance_balance_sek ...................... [RUN]
+10:04:57  30 of 59 PASS not_null_fct_loan_transaction_transaction_date_id ................ [PASS in 0.11s]
+10:04:57  31 of 59 PASS unique_fct_loan_transaction_loan_account_transaction_id .......... [PASS in 0.10s]
+10:04:57  34 of 59 START test not_null_fct_loan_balance_loan_account_balance_id .......... [RUN]
+10:04:57  35 of 59 START test not_null_fct_loan_balance_loan_account_id .................. [RUN]
+10:04:57  32 of 59 PASS not_null_fct_loan_balance_balance_date_id ........................ [PASS in 0.09s]
+10:04:57  33 of 59 PASS not_null_fct_loan_balance_balance_sek ............................ [PASS in 0.08s]
+10:04:57  36 of 59 START test unique_fct_loan_balance_loan_account_balance_id ............ [RUN]
+10:04:57  37 of 59 START test not_null_dim_date_date_key ................................. [RUN]
+10:04:57  37 of 59 PASS not_null_dim_date_date_key ....................................... [PASS in 0.11s]
+10:04:57  38 of 59 START test not_null_dim_date_full_date ................................ [RUN]
+10:04:57  36 of 59 PASS unique_fct_loan_balance_loan_account_balance_id .................. [PASS in 0.13s]
+10:04:57  35 of 59 PASS not_null_fct_loan_balance_loan_account_id ........................ [PASS in 0.15s]
+10:04:57  39 of 59 START test relationships_fct_loan_balance_balance_date_id__date_key__ref_dim_date_  [RUN]
+10:04:57  34 of 59 PASS not_null_fct_loan_balance_loan_account_balance_id ................ [PASS in 0.16s]
+10:04:57  40 of 59 START test relationships_fct_loan_transaction_entry_date_id__date_key__ref_dim_date_  [RUN]
+10:04:58  41 of 59 START test relationships_fct_loan_transaction_transaction_date_id__date_key__ref_dim_date_  [RUN]
+10:04:58  38 of 59 PASS not_null_dim_date_full_date ...................................... [PASS in 0.10s]
+10:04:58  42 of 59 START test relationships_fct_loan_transaction_value_date_id__date_key__ref_dim_date_  [RUN]
+10:04:58  40 of 59 PASS relationships_fct_loan_transaction_entry_date_id__date_key__ref_dim_date_  [PASS in 0.11s]
+10:04:58  43 of 59 START test unique_dim_date_date_key ................................... [RUN]
+10:04:58  39 of 59 PASS relationships_fct_loan_balance_balance_date_id__date_key__ref_dim_date_  [PASS in 0.13s]
+10:04:58  41 of 59 PASS relationships_fct_loan_transaction_transaction_date_id__date_key__ref_dim_date_  [PASS in 0.11s]
+10:04:58  44 of 59 START test unique_dim_date_full_date .................................. [RUN]
+10:04:58  45 of 59 START sql table model analytics.dim_loan_account ...................... [RUN]
+10:04:58  42 of 59 PASS relationships_fct_loan_transaction_value_date_id__date_key__ref_dim_date_  [PASS in 0.08s]
+10:04:58  44 of 59 PASS unique_dim_date_full_date ........................................ [PASS in 0.07s]
+10:04:58  45 of 59 OK created sql table model analytics.dim_loan_account ................. [SELECT 500 in 0.09s]
+10:04:58  46 of 59 START test account_current_version .................................... [RUN]
+10:04:58  48 of 59 START test not_null_dim_loan_account_is_current ....................... [RUN]
+10:04:58  47 of 59 START test account_version_intervals .................................. [RUN]
+10:04:58  43 of 59 PASS unique_dim_date_date_key ......................................... [PASS in 0.19s]
+10:04:58  49 of 59 START test not_null_dim_loan_account_loan_account_id .................. [RUN]
+10:04:58  48 of 59 PASS not_null_dim_loan_account_is_current ............................. [PASS in 0.09s]
+10:04:58  46 of 59 PASS account_current_version .......................................... [PASS in 0.09s]
+10:04:58  47 of 59 PASS account_version_intervals ........................................ [PASS in 0.09s]
+10:04:58  50 of 59 START test not_null_dim_loan_account_loan_account_key ................. [RUN]
+10:04:58  51 of 59 START test not_null_dim_loan_account_valid_from ....................... [RUN]
+10:04:58  52 of 59 START test unique_dim_loan_account_loan_account_key ................... [RUN]
+10:04:58  49 of 59 PASS not_null_dim_loan_account_loan_account_id ........................ [PASS in 0.09s]
+10:04:58  50 of 59 PASS not_null_dim_loan_account_loan_account_key ....................... [PASS in 0.08s]
+10:04:58  51 of 59 PASS not_null_dim_loan_account_valid_from ............................. [PASS in 0.10s]
+10:04:58  52 of 59 PASS unique_dim_loan_account_loan_account_key ......................... [PASS in 0.09s]
+10:04:58  53 of 59 START sql table model analytics.dim_loan_account_identity ............. [RUN]
+10:04:58  53 of 59 OK created sql table model analytics.dim_loan_account_identity ........ [SELECT 499 in 0.07s]
+10:04:58  56 of 59 START test relationships_dim_loan_account_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:04:58  54 of 59 START test analytical_reconciliation .................................. [RUN]
+10:04:58  55 of 59 START test not_null_dim_loan_account_identity_loan_account_id ......... [RUN]
+10:04:58  57 of 59 START test relationships_fct_loan_balance_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:04:58  55 of 59 PASS not_null_dim_loan_account_identity_loan_account_id ............... [PASS in 0.10s]
+10:04:58  56 of 59 PASS relationships_dim_loan_account_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.10s]
+10:04:58  58 of 59 START test relationships_fct_loan_transaction_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:04:58  59 of 59 START test unique_dim_loan_account_identity_loan_account_id ........... [RUN]
+10:04:58  57 of 59 PASS relationships_fct_loan_balance_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.13s]
+10:04:58  59 of 59 PASS unique_dim_loan_account_identity_loan_account_id ................. [PASS in 0.07s]
+10:04:58  54 of 59 PASS analytical_reconciliation ........................................ [PASS in 0.19s]
+10:04:58  58 of 59 PASS relationships_fct_loan_transaction_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.18s]
+10:04:58  
+10:04:58  Finished running 1 snapshot, 5 table models, 50 data tests, 3 view models in 0 hours 0 minutes and 2.68 seconds (2.68s).
+10:04:58  
+10:04:58  Completed successfully
+10:04:58  
+10:04:58  Done. PASS=59 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=59
+10:04:58  [WARNING][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- EnvironmentVariableNamespaceDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+10:05:02  Running with dbt=1.12.7
+10:05:02  [WARNING][EnvironmentVariableNamespaceDeprecation]: Deprecated
+functionality
+Found custom environment variable `DBT_ENGINE_MANAGE_STATE` in the environment.
+The prefix `DBT_ENGINE` is reserved for dbt engine environment variables. Custom
+environment variables with the prefix `DBT_ENGINE` may cause collisions and
+runtime errors.
+10:05:02  State adapter: dbt-state v2.69.2 is disabled
+10:05:02  Registered adapter: postgres=1.11.0
+10:05:03  Found 8 models, 1 snapshot, 50 data tests, 3 sources, 481 macros
+10:05:03  
+10:05:03  Concurrency: 4 threads (target='dev')
+10:05:03  
+10:05:03  1 of 59 START sql view model cleansed.stg_loan_account ......................... [RUN]
+10:05:03  2 of 59 START sql view model cleansed.stg_loan_balance ......................... [RUN]
+10:05:03  3 of 59 START sql view model cleansed.stg_loan_transaction ..................... [RUN]
+10:05:03  1 of 59 OK created sql view model cleansed.stg_loan_account .................... [CREATE VIEW in 0.17s]
+10:05:03  3 of 59 OK created sql view model cleansed.stg_loan_transaction ................ [CREATE VIEW in 0.17s]
+10:05:03  5 of 59 START test not_null_stg_loan_account_loan_account_id ................... [RUN]
+10:05:03  4 of 59 START test account_date_consistency .................................... [RUN]
+10:05:03  6 of 59 START test not_null_stg_loan_account_open_date ......................... [RUN]
+10:05:03  2 of 59 OK created sql view model cleansed.stg_loan_balance .................... [CREATE VIEW in 0.32s]
+10:05:03  7 of 59 START test not_null_stg_loan_account_open_date_id ...................... [RUN]
+10:05:03  5 of 59 PASS not_null_stg_loan_account_loan_account_id ......................... [PASS in 0.18s]
+10:05:03  4 of 59 PASS account_date_consistency .......................................... [PASS in 0.16s]
+10:05:03  8 of 59 START test unique_stg_loan_account_loan_account_id ..................... [RUN]
+10:05:03  9 of 59 START test not_null_stg_loan_transaction_loan_account_id ............... [RUN]
+10:05:04  7 of 59 PASS not_null_stg_loan_account_open_date_id ............................ [PASS in 0.08s]
+10:05:04  10 of 59 START test not_null_stg_loan_transaction_loan_account_transaction_id .. [RUN]
+10:05:04  8 of 59 PASS unique_stg_loan_account_loan_account_id ........................... [PASS in 0.08s]
+10:05:04  11 of 59 START test not_null_stg_loan_transaction_transaction_amount_sek ....... [RUN]
+10:05:04  10 of 59 PASS not_null_stg_loan_transaction_loan_account_transaction_id ........ [PASS in 0.07s]
+10:05:04  6 of 59 PASS not_null_stg_loan_account_open_date ............................... [PASS in 0.27s]
+10:05:04  12 of 59 START test not_null_stg_loan_transaction_transaction_date_id .......... [RUN]
+10:05:04  13 of 59 START test relationships_stg_loan_transaction_loan_account_id__loan_account_id__ref_stg_loan_account_  [RUN]
+10:05:04  11 of 59 PASS not_null_stg_loan_transaction_transaction_amount_sek ............. [PASS in 0.09s]
+10:05:04  14 of 59 START test unique_stg_loan_transaction_loan_account_transaction_id .... [RUN]
+10:05:04  9 of 59 PASS not_null_stg_loan_transaction_loan_account_id ..................... [PASS in 0.19s]
+10:05:04  15 of 59 START test balance_grain .............................................. [RUN]
+10:05:04  12 of 59 PASS not_null_stg_loan_transaction_transaction_date_id ................ [PASS in 0.12s]
+10:05:04  16 of 59 START test not_null_stg_loan_balance_balance_date_id .................. [RUN]
+10:05:04  13 of 59 PASS relationships_stg_loan_transaction_loan_account_id__loan_account_id__ref_stg_loan_account_  [PASS in 0.13s]
+10:05:04  17 of 59 START test not_null_stg_loan_balance_balance_sek ...................... [RUN]
+10:05:04  14 of 59 PASS unique_stg_loan_transaction_loan_account_transaction_id .......... [PASS in 0.10s]
+10:05:04  18 of 59 START test not_null_stg_loan_balance_loan_account_balance_id .......... [RUN]
+10:05:04  16 of 59 PASS not_null_stg_loan_balance_balance_date_id ........................ [PASS in 0.08s]
+10:05:04  19 of 59 START test not_null_stg_loan_balance_loan_account_id .................. [RUN]
+10:05:04  17 of 59 PASS not_null_stg_loan_balance_balance_sek ............................ [PASS in 0.08s]
+10:05:04  20 of 59 START test relationships_stg_loan_balance_loan_account_id__loan_account_id__ref_stg_loan_account_  [RUN]
+10:05:04  18 of 59 PASS not_null_stg_loan_balance_loan_account_balance_id ................ [PASS in 0.08s]
+10:05:04  21 of 59 START test staging_row_counts ......................................... [RUN]
+10:05:04  15 of 59 PASS balance_grain .................................................... [PASS in 0.18s]
+10:05:04  22 of 59 START test unique_stg_loan_balance_loan_account_balance_id ............ [RUN]
+10:05:04  20 of 59 PASS relationships_stg_loan_balance_loan_account_id__loan_account_id__ref_stg_loan_account_  [PASS in 0.09s]
+10:05:04  23 of 59 START snapshot snapshots.loan_account_snapshot ........................ [RUN]
+10:05:04  21 of 59 PASS staging_row_counts ............................................... [PASS in 0.07s]
+10:05:04  24 of 59 START sql table model analytics.fct_loan_transaction .................. [RUN]
+10:05:04  19 of 59 PASS not_null_stg_loan_balance_loan_account_id ........................ [PASS in 0.22s]
+10:05:04  22 of 59 PASS unique_stg_loan_balance_loan_account_balance_id .................. [PASS in 0.21s]
+10:05:04  25 of 59 START sql table model analytics.dim_date .............................. [RUN]
+10:05:04  26 of 59 START sql table model analytics.fct_loan_balance ...................... [RUN]
+10:05:04  24 of 59 OK created sql table model analytics.fct_loan_transaction ............. [SELECT 1475 in 0.22s]
+10:05:04  27 of 59 START test not_null_fct_loan_transaction_loan_account_id .............. [RUN]
+10:05:04  23 of 59 OK snapshotted snapshots.loan_account_snapshot ........................ [INSERT 0 0 in 0.38s]
+10:05:04  27 of 59 PASS not_null_fct_loan_transaction_loan_account_id .................... [PASS in 0.08s]
+10:05:04  28 of 59 START test not_null_fct_loan_transaction_loan_account_transaction_id .. [RUN]
+10:05:04  29 of 59 START test not_null_fct_loan_transaction_transaction_amount_sek ....... [RUN]
+10:05:04  26 of 59 OK created sql table model analytics.fct_loan_balance ................. [SELECT 4657 in 0.17s]
+10:05:04  30 of 59 START test not_null_fct_loan_transaction_transaction_date_id .......... [RUN]
+10:05:04  28 of 59 PASS not_null_fct_loan_transaction_loan_account_transaction_id ........ [PASS in 0.10s]
+10:05:04  31 of 59 START test unique_fct_loan_transaction_loan_account_transaction_id .... [RUN]
+10:05:04  25 of 59 OK created sql table model analytics.dim_date ......................... [SELECT 17532 in 0.23s]
+10:05:04  32 of 59 START sql table model analytics.dim_loan_account ...................... [RUN]
+10:05:04  29 of 59 PASS not_null_fct_loan_transaction_transaction_amount_sek ............. [PASS in 0.11s]
+10:05:04  33 of 59 START test not_null_fct_loan_balance_balance_date_id .................. [RUN]
+10:05:04  30 of 59 PASS not_null_fct_loan_transaction_transaction_date_id ................ [PASS in 0.10s]
+10:05:04  34 of 59 START test not_null_fct_loan_balance_balance_sek ...................... [RUN]
+10:05:05  33 of 59 PASS not_null_fct_loan_balance_balance_date_id ........................ [PASS in 0.10s]
+10:05:05  35 of 59 START test not_null_fct_loan_balance_loan_account_balance_id .......... [RUN]
+10:05:05  32 of 59 OK created sql table model analytics.dim_loan_account ................. [SELECT 500 in 0.13s]
+10:05:05  36 of 59 START test not_null_fct_loan_balance_loan_account_id .................. [RUN]
+10:05:05  35 of 59 PASS not_null_fct_loan_balance_loan_account_balance_id ................ [PASS in 0.07s]
+10:05:05  37 of 59 START test unique_fct_loan_balance_loan_account_balance_id ............ [RUN]
+10:05:05  31 of 59 PASS unique_fct_loan_transaction_loan_account_transaction_id .......... [PASS in 0.22s]
+10:05:05  38 of 59 START test not_null_dim_date_date_key ................................. [RUN]
+10:05:05  36 of 59 PASS not_null_fct_loan_balance_loan_account_id ........................ [PASS in 0.08s]
+10:05:05  39 of 59 START test not_null_dim_date_full_date ................................ [RUN]
+10:05:05  34 of 59 PASS not_null_fct_loan_balance_balance_sek ............................ [PASS in 0.20s]
+10:05:05  40 of 59 START test relationships_fct_loan_balance_balance_date_id__date_key__ref_dim_date_  [RUN]
+10:05:05  37 of 59 PASS unique_fct_loan_balance_loan_account_balance_id .................. [PASS in 0.10s]
+10:05:05  41 of 59 START test relationships_fct_loan_transaction_entry_date_id__date_key__ref_dim_date_  [RUN]
+10:05:05  38 of 59 PASS not_null_dim_date_date_key ....................................... [PASS in 0.10s]
+10:05:05  42 of 59 START test relationships_fct_loan_transaction_transaction_date_id__date_key__ref_dim_date_  [RUN]
+10:05:05  39 of 59 PASS not_null_dim_date_full_date ...................................... [PASS in 0.10s]
+10:05:05  43 of 59 START test relationships_fct_loan_transaction_value_date_id__date_key__ref_dim_date_  [RUN]
+10:05:05  40 of 59 PASS relationships_fct_loan_balance_balance_date_id__date_key__ref_dim_date_  [PASS in 0.09s]
+10:05:05  44 of 59 START test unique_dim_date_date_key ................................... [RUN]
+10:05:05  41 of 59 PASS relationships_fct_loan_transaction_entry_date_id__date_key__ref_dim_date_  [PASS in 0.10s]
+10:05:05  45 of 59 START test unique_dim_date_full_date .................................. [RUN]
+10:05:05  42 of 59 PASS relationships_fct_loan_transaction_transaction_date_id__date_key__ref_dim_date_  [PASS in 0.10s]
+10:05:05  46 of 59 START test account_current_version .................................... [RUN]
+10:05:05  44 of 59 PASS unique_dim_date_date_key ......................................... [PASS in 0.11s]
+10:05:05  47 of 59 START test account_version_intervals .................................. [RUN]
+10:05:05  45 of 59 PASS unique_dim_date_full_date ........................................ [PASS in 0.09s]
+10:05:05  48 of 59 START test not_null_dim_loan_account_is_current ....................... [RUN]
+10:05:05  46 of 59 PASS account_current_version .......................................... [PASS in 0.09s]
+10:05:05  49 of 59 START test not_null_dim_loan_account_loan_account_id .................. [RUN]
+10:05:05  47 of 59 PASS account_version_intervals ........................................ [PASS in 0.08s]
+10:05:05  50 of 59 START test not_null_dim_loan_account_loan_account_key ................. [RUN]
+10:05:05  43 of 59 PASS relationships_fct_loan_transaction_value_date_id__date_key__ref_dim_date_  [PASS in 0.23s]
+10:05:05  51 of 59 START test not_null_dim_loan_account_valid_from ....................... [RUN]
+10:05:05  48 of 59 PASS not_null_dim_loan_account_is_current ............................. [PASS in 0.10s]
+10:05:05  52 of 59 START test unique_dim_loan_account_loan_account_key ................... [RUN]
+10:05:05  49 of 59 PASS not_null_dim_loan_account_loan_account_id ........................ [PASS in 0.11s]
+10:05:05  50 of 59 PASS not_null_dim_loan_account_loan_account_key ....................... [PASS in 0.16s]
+10:05:05  52 of 59 PASS unique_dim_loan_account_loan_account_key ......................... [PASS in 0.16s]
+10:05:05  51 of 59 PASS not_null_dim_loan_account_valid_from ............................. [PASS in 0.18s]
+10:05:05  53 of 59 START sql table model analytics.dim_loan_account_identity ............. [RUN]
+10:05:05  53 of 59 OK created sql table model analytics.dim_loan_account_identity ........ [SELECT 499 in 0.11s]
+10:05:05  57 of 59 START test relationships_fct_loan_balance_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:05:05  54 of 59 START test analytical_reconciliation .................................. [RUN]
+10:05:05  56 of 59 START test relationships_dim_loan_account_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:05:05  55 of 59 START test not_null_dim_loan_account_identity_loan_account_id ......... [RUN]
+10:05:05  57 of 59 PASS relationships_fct_loan_balance_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.14s]
+10:05:05  58 of 59 START test relationships_fct_loan_transaction_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [RUN]
+10:05:06  56 of 59 PASS relationships_dim_loan_account_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.18s]
+10:05:06  55 of 59 PASS not_null_dim_loan_account_identity_loan_account_id ............... [PASS in 0.19s]
+10:05:06  59 of 59 START test unique_dim_loan_account_identity_loan_account_id ........... [RUN]
+10:05:06  58 of 59 PASS relationships_fct_loan_transaction_loan_account_id__loan_account_id__ref_dim_loan_account_identity_  [PASS in 0.14s]
+10:05:06  59 of 59 PASS unique_dim_loan_account_identity_loan_account_id ................. [PASS in 0.10s]
+10:05:06  54 of 59 PASS analytical_reconciliation ........................................ [PASS in 0.30s]
+10:05:06  
+10:05:06  Finished running 1 snapshot, 5 table models, 50 data tests, 3 view models in 0 hours 0 minutes and 2.97 seconds (2.97s).
+10:05:06  
+10:05:06  Completed successfully
+10:05:06  
+10:05:06  Done. PASS=59 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=59
+10:05:06  [WARNING][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- EnvironmentVariableNamespaceDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+PASS: old version retained; new version current; unchanged rerun creates no extra version.
+Test account: 1; invoice fee: 5 -> 6
+Isolated verification database removed.
+Verification evidence: C:\Projects\loan_portfolio\verification\pipeline_verification.json

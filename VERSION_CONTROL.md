@@ -4,15 +4,15 @@ The repository imports the actual saved Assignment 2 development milestones in t
 
 ## Repository use
 
-- `main` contains the completed baseline. `assignment-2-baseline` identifies the final import.
+- `assignment-2-baseline` identifies the original final import. `main` also includes the private coursework data, finished PBIX and original verification evidence.
 - The editable report is `powerbi/Power_BI_data_model_and_dashboard.pbip`.
-- Original CSVs, submitted PBIX, Power BI caches and recorded local pipeline verification outputs are retained locally but ignored by Git. Keep a separate backup. A fresh clone requires the original CSVs in `data/raw/` and a database build and report refresh as described in `README.md`.
+- The three supplied masked CSVs in `data/raw/`, `powerbi/Loan_Portfolio.pbix` and the original verification JSON and execution log are tracked. A fresh clone includes the inputs and saved report; rebuilding the database and refreshing the report require the environment described in `README.md`. Other raw inputs, PBIX files, caches and temporary outputs remain ignored.
 - The DAX validation query, expected financial figures, documentation and report definitions contain source-derived information. Keep the remote private; obtain permission and review all history before any public publication.
-- Configure your own Git identity for future commits. No remote is configured.
+- Configure your own Git identity for future commits.
 
 ## Future work
 
-Create focused changes, validate them, review the diff, then commit. Do not force-add ignored source data, report caches, credentials or binary report files.
+Create focused changes, validate them, review the diff, then commit. Do not force-add additional source data, report caches, credentials or other ignored binary report files.
 
 ```powershell
 git status
