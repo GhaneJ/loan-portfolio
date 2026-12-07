@@ -40,7 +40,7 @@ def load(sources):
     settings = dict(host=os.getenv("PGHOST", "localhost"),
                     port=os.getenv("PGPORT", "5432"),
                     user=os.getenv("PGUSER", "postgres"),
-                    password=os.environ["PGPASSWORD"], dbname="loan_portfolio")
+                    password=os.environ["PGPASSWORD"], dbname=os.getenv("LOAN_PORTFOLIO_DATABASE", "loan_portfolio"))
     # One transaction covers all three sources. Any failure rolls back the load.
     conn = psycopg2.connect(**settings)
     results = []

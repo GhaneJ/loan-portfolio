@@ -7,6 +7,6 @@ loan_portfolio:
       port: "{{ env_var('PGPORT', '5432') | int }}"
       user: "{{ env_var('PGUSER', 'postgres') }}"
       password: "{{ env_var('PGPASSWORD') }}"
-      dbname: loan_portfolio
+      dbname: "{{ env_var('LOAN_PORTFOLIO_DATABASE', 'loan_portfolio') }}"
       schema: analytics
       threads: 4

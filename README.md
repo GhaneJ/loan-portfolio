@@ -35,22 +35,15 @@ All three tables are loaded in one database transaction. A failure rolls back th
 
 Create a dedicated Python virtual environment with `python -m venv .venv`, activate it with `.\.venv\Scripts\Activate.ps1` and install the pinned dependencies with `python -m pip install -r requirements.txt`. Create a dedicated PostgreSQL database named `loan_portfolio` in pgAdmin before running the loader. 
 
-From the project directory in PowerShell 7:
+From the project directory in PowerShell, with the virtual environment activated:
 
 ```powershell
-python scripts/load_raw.py --validate-only
-$env:PGPASSWORD = Read-Host "PostgreSQL password" -MaskInput
-$env:DBT_ENGINE_MANAGE_STATE = "0"
-dbt debug --profiles-dir config
-python scripts/load_raw.py
-python scripts/load_raw.py
-dbt build --profiles-dir config
-Remove-Item Env:PGPASSWORD
+python scripts/run_pipeline.py
 ```
 
-The default connection is localhost:5432, user postgres. Set PGHOST, PGPORT or PGUSER in the environment if needed. No password is stored in the project.
+The script prompts for the PostgreSQL password if it is not already set for the terminal session. It runs the raw loader and then dbt build, stopping if either fails. dbt State is disabled for local execution. The default connection is localhost:5432, user postgres. Set PGHOST, PGPORT or PGUSER in the environment if needed. No password is stored in the project.
 
-On an empty database, the first load should insert 499, 4,657 and 1,475 records. The second load with unchanged files should report zero inserted or updated records in all three tables.
+On an empty database, the first load should insert 499, 4,657 and 1,475 records. A second load with unchanged files should report zero inserted or updated records in all three tables.
 
 ## Cleansed layer
 
@@ -86,4 +79,14 @@ The historical dimension exposes the snapshot version key, validity timestamps a
 
 The initial raw load inserted 6,631 records. A second load reported zero inserts or updates. PostgreSQL connectivity and the first cleansed build were verified on the development machine: all three models and all 19 data tests passed.
 
-The analytical tests check keys, relationships, date coverage, current account versions, non-overlapping validity periods and complete row reconciliation. Analytical execution, repeat execution and a controlled account-change test remain to be verified on the development machine.
+The analytical tests check keys, relationships, date coverage, current account versions, non-overlapping validity periods and complete row reconciliation. Both complete dbt builds passed on 27 November 2026: 8 models, 1 snapshot and 50 data tests (59 successful tasks each). The first snapshot created 499 versions; the second created none. All five analytical table counts matched expectations.
+
+### Repeatability and history test
+
+```powershell
+python scripts/verify_pipeline.py
+```
+
+The verification script creates a uniquely named temporary PostgreSQL database using the configured user (which needs CREATE DATABASE permission). It runs the complete pipeline twice and compares the row counts and SHA-256 hashes of the complete row contents of all 12 relations. It then changes one invoice fee in the isolated raw table and builds the transformations twice, checking that the previous version is retained, the new version is current, the facts are unchanged and the second build adds no version.
+
+The original CSV files and the assignment database are not modified by the test. The temporary database is removed at the end, and a successful result is saved in `verification/pipeline_verification.json`. The controlled change test is not yet verified on the development machine.
