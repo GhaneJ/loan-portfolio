@@ -1,8 +1,56 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "f0f17b8bb3e1e353e0c0",
-  "displayName": "Page 1",
+  "displayName": "01 | Portfolio overview",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F1F5F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "e6447063bbf4671a825f",
+      "target": "2d83e914936244fc0e5c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e6447063bbf4671a825f",
+      "target": "567de25e3d16bd5feb42",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e6447063bbf4671a825f",
+      "target": "40899956abd01d6130ce",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e6447063bbf4671a825f",
+      "target": "cece9681a5d72046b65d",
+      "type": "NoFilter"
+    }
+  ]
 }
