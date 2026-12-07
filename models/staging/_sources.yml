@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: loan_account
+      - name: loan_balance
+      - name: loan_transaction

@@ -1,0 +1,4 @@
+# Use the existing dbt PostgreSQL environment where possible.
+# The loader uses the PostgreSQL driver installed with dbt-postgres.
+dbt-postgres
+psycopg2-binary

@@ -1,0 +1,30 @@
+target/
+logs/
+dbt_packages/
+.venv/
+__pycache__/
+.env
+
+# Local development
+.venv/
+*.py[cod]
+.env.*
+!.env.example
+.user.yml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Source data and report data are private local inputs.
+/data/raw/*
+!/data/raw/.gitkeep
+*.pbix
+*.pbit
+**/.pbi/
+
+# Recorded local verification evidence (retain outside Git).
+/verification/pipeline_run_*.txt
+/verification/pipeline_verification.json
+
+# Submission and backup archives
+*.zip
