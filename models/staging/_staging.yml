@@ -1,0 +1,248 @@
+version: 2
+models:
+- name: stg_loan_account
+  description: Typed loan account source; one row per source identifier.
+  columns:
+  - name: loan_account_id
+    description: 'Source column: LoanAccountId.'
+    data_type: bigint
+    data_tests:
+    - not_null
+    - unique
+  - name: source_id
+    description: 'Source column: SourceId.'
+    data_type: bigint
+  - name: account_number
+    description: 'Source column: AccountNumber.'
+    data_type: text
+  - name: iban
+    description: 'Source column: IBAN.'
+    data_type: text
+  - name: bban
+    description: 'Source column: BBAN.'
+    data_type: text
+  - name: account_currency_id
+    description: 'Source column: AccountCurrencyId.'
+    data_type: bigint
+  - name: account_currency
+    description: 'Source column: AccountCurrency.'
+    data_type: text
+  - name: organization_id
+    description: 'Source column: OrganizationId.'
+    data_type: bigint
+  - name: organization_name
+    description: 'Source column: OrganizationName.'
+    data_type: text
+  - name: channel_id
+    description: 'Source column: ChannelID.'
+    data_type: bigint
+  - name: broker_id
+    description: 'Source column: BrokerId.'
+    data_type: bigint
+  - name: open_date_id
+    description: 'Source column: OpenDateId.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: open_date
+    description: 'Source column: OpenDate.'
+    data_type: date
+    data_tests:
+    - not_null
+  - name: cancelled_date_id
+    description: 'Source column: CancelledDateId.'
+    data_type: bigint
+  - name: cancelled_date
+    description: 'Source column: CancelledDate.'
+    data_type: date
+  - name: value_date
+    description: 'Source column: ValueDate.'
+    data_type: date
+  - name: maturity_date
+    description: 'Source column: MaturityDate.'
+    data_type: date
+  - name: product_id
+    description: 'Source column: ProductId.'
+    data_type: bigint
+  - name: product
+    description: 'Source column: Product.'
+    data_type: text
+  - name: invoice_day
+    description: 'Source column: InvoiceDay.'
+    data_type: bigint
+  - name: current_installment_amount
+    description: 'Source column: CurrentInstallmentAmount.'
+    data_type: numeric
+  - name: current_invoice_fee
+    description: 'Source column: CurrentInvoiceFee.'
+    data_type: numeric
+  - name: repayment_rate
+    description: 'Source column: RepaymentRate.'
+    data_type: numeric
+  - name: next_invoice_date
+    description: 'Source column: NextInvoiceDate.'
+    data_type: date
+  - name: calculated_maturity_date
+    description: 'Source column: CalculatedMaturityDate.'
+    data_type: date
+- name: stg_loan_balance
+  description: Typed loan balance source; one row per source identifier.
+  columns:
+  - name: loan_account_balance_id
+    description: 'Source column: LoanAccountBalanceId.'
+    data_type: bigint
+    data_tests:
+    - not_null
+    - unique
+  - name: source_id
+    description: 'Source column: SourceId.'
+    data_type: bigint
+  - name: balance_date_id
+    description: 'Source column: BalanceDateId.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: loan_account_id
+    description: 'Source column: LoanAccountId.'
+    data_type: bigint
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_loan_account')
+          field: loan_account_id
+  - name: product_id
+    description: 'Source column: ProductId.'
+    data_type: bigint
+  - name: account_currency_id
+    description: 'Source column: AccountCurrencyId.'
+    data_type: bigint
+  - name: account_status_id
+    description: 'Source column: AccountStatusId.'
+    data_type: bigint
+  - name: num_of_transactions
+    description: 'Source column: NumOfTransactions.'
+    data_type: bigint
+  - name: net_transaction_amount
+    description: 'Source column: NetTransactionAmount.'
+    data_type: numeric
+  - name: net_transaction_amount_sek
+    description: 'Source column: NetTransactionAmountSek.'
+    data_type: numeric
+  - name: accrued_interest
+    description: 'Source column: AccruedInterest.'
+    data_type: numeric
+  - name: accrued_interest_sek
+    description: 'Source column: AccruedInterestSEK.'
+    data_type: numeric
+  - name: balance
+    description: 'Source column: Balance.'
+    data_type: numeric
+  - name: balance_sek
+    description: 'Source column: BalanceSek.'
+    data_type: numeric
+    data_tests:
+    - not_null
+  - name: ltv
+    description: 'Source column: LTV.'
+    data_type: numeric
+  - name: preceding_id
+    description: 'Source column: PrecedingId.'
+    data_type: bigint
+- name: stg_loan_transaction
+  description: Typed loan transaction source; one row per source identifier.
+  columns:
+  - name: loan_account_transaction_id
+    description: 'Source column: LoanAccountTransactionId.'
+    data_type: bigint
+    data_tests:
+    - not_null
+    - unique
+  - name: source_id
+    description: 'Source column: SourceId.'
+    data_type: bigint
+  - name: transaction_date_id
+    description: 'Source column: TransactionDateId.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: value_date_id
+    description: 'Source column: ValueDateId.'
+    data_type: bigint
+  - name: entry_date_id
+    description: 'Source column: EntryDateID.'
+    data_type: bigint
+  - name: loan_account_id
+    description: 'Source column: LoanAccountId.'
+    data_type: bigint
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_loan_account')
+          field: loan_account_id
+  - name: transaction_type_id
+    description: 'Source column: TransactionTypeId.'
+    data_type: bigint
+  - name: transaction_status
+    description: 'Source column: TransactionStatus.'
+    data_type: text
+  - name: rectify_status
+    description: 'Source column: RectifyStatus.'
+    data_type: text
+  - name: transaction_currency_id
+    description: 'Source column: TransactionCurrencyId.'
+    data_type: bigint
+  - name: transaction_amount
+    description: 'Source column: TransactionAmount.'
+    data_type: numeric
+  - name: transaction_amount_sek
+    description: 'Source column: TransactionAmountSEK.'
+    data_type: numeric
+    data_tests:
+    - not_null
+  - name: counterpart_clearing_number
+    description: 'Source column: CounterpartClearingNumber.'
+    data_type: text
+  - name: counterpart_bic
+    description: 'Source column: CounterPartBic.'
+    data_type: text
+  - name: counterpart_iban
+    description: 'Source column: CounterPartIban.'
+    data_type: text
+  - name: transaction_reference
+    description: 'Source column: TransactionReference.'
+    data_type: text
+  - name: exchange_rate_id
+    description: 'Source column: ExchangeRateId.'
+    data_type: bigint
+  - name: transaction_text
+    description: 'Source column: TransactionText.'
+    data_type: text
+  - name: account_servicer_reference
+    description: 'Source column: AccountServicerReference.'
+    data_type: text
+  - name: counterpart_id
+    description: 'Source column: CounterPartId.'
+    data_type: text
+  - name: counterpart_account_number
+    description: 'Source column: CounterPartAccountNumber.'
+    data_type: text
+  - name: counterpart_bank_name
+    description: 'Source column: CounterPartBankName.'
+    data_type: text
+  - name: transaction_date_time
+    description: 'Source column: TransactionDateTime.'
+    data_type: text
+  - name: is_direct_debit
+    description: 'Source column: IsDirectDebit.'
+    data_type: text
+  - name: gl_account
+    description: 'Source column: GLAccount.'
+    data_type: text
+  - name: event_name
+    description: 'Source column: EventName.'
+    data_type: text
+  - name: invoice_id
+    description: 'Source column: InvoiceId.'
+    data_type: text

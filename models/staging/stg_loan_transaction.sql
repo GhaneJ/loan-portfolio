@@ -1,0 +1,31 @@
+{{ config(materialized='view', schema='cleansed') }}
+
+select
+    cast({{ clean_text('LoanAccountTransactionId') }} as bigint) as loan_account_transaction_id,
+    cast({{ clean_text('SourceId') }} as bigint) as source_id,
+    cast({{ clean_text('TransactionDateId') }} as bigint) as transaction_date_id,
+    cast({{ clean_text('ValueDateId') }} as bigint) as value_date_id,
+    cast({{ clean_text('EntryDateID') }} as bigint) as entry_date_id,
+    cast({{ clean_text('LoanAccountId') }} as bigint) as loan_account_id,
+    cast({{ clean_text('TransactionTypeId') }} as bigint) as transaction_type_id,
+    {{ clean_text('TransactionStatus') }} as transaction_status,
+    {{ clean_text('RectifyStatus') }} as rectify_status,
+    cast({{ clean_text('TransactionCurrencyId') }} as bigint) as transaction_currency_id,
+    {{ clean_numeric('TransactionAmount') }} as transaction_amount,
+    {{ clean_numeric('TransactionAmountSEK') }} as transaction_amount_sek,
+    {{ clean_text('CounterpartClearingNumber') }} as counterpart_clearing_number,
+    {{ clean_text('CounterPartBic') }} as counterpart_bic,
+    {{ clean_text('CounterPartIban') }} as counterpart_iban,
+    {{ clean_text('TransactionReference') }} as transaction_reference,
+    cast({{ clean_text('ExchangeRateId') }} as bigint) as exchange_rate_id,
+    {{ clean_text('TransactionText') }} as transaction_text,
+    {{ clean_text('AccountServicerReference') }} as account_servicer_reference,
+    {{ clean_text('CounterPartId') }} as counterpart_id,
+    {{ clean_text('CounterPartAccountNumber') }} as counterpart_account_number,
+    {{ clean_text('CounterPartBankName') }} as counterpart_bank_name,
+    {{ clean_text('TransactionDateTime') }} as transaction_date_time,
+    {{ clean_text('IsDirectDebit') }} as is_direct_debit,
+    {{ clean_text('GLAccount') }} as gl_account,
+    {{ clean_text('EventName') }} as event_name,
+    {{ clean_text('InvoiceId') }} as invoice_id
+from {{ source('raw', 'loan_transaction') }}
