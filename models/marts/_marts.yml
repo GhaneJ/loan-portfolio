@@ -1,0 +1,85 @@
+version: 2
+models:
+- name: dim_loan_account
+  description: Observed account versions; one row per snapshot version.
+  columns:
+  - name: loan_account_key
+    data_tests: &id001
+    - not_null
+    - unique
+  - name: loan_account_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_loan_account_identity')
+          field: loan_account_id
+  - name: valid_from
+    data_tests:
+    - not_null
+  - name: is_current
+    data_tests:
+    - not_null
+- name: dim_loan_account_identity
+  description: One current row per stable source account identifier.
+  columns:
+  - name: loan_account_id
+    data_tests: *id001
+- name: dim_date
+  description: Continuous calendar covering all source dates.
+  columns:
+  - name: date_key
+    data_tests: *id001
+  - name: full_date
+    data_tests: *id001
+- name: fct_loan_balance
+  description: One row per source balance record.
+  columns:
+  - name: loan_account_balance_id
+    data_tests: *id001
+  - name: loan_account_id
+    data_tests: &id002
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_loan_account_identity')
+          field: loan_account_id
+  - name: balance_date_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: balance_sek
+    data_tests:
+    - not_null
+- name: fct_loan_transaction
+  description: One row per source transaction record.
+  columns:
+  - name: loan_account_transaction_id
+    data_tests: *id001
+  - name: loan_account_id
+    data_tests: *id002
+  - name: transaction_date_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: transaction_amount_sek
+    data_tests:
+    - not_null
+  - name: value_date_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: entry_date_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key

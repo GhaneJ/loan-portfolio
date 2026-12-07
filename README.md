@@ -21,7 +21,7 @@ The original files are stored in `data/raw`. They use semicolon delimiters, deci
 
 The pipeline consists of a raw layer, a cleansed layer and an analytical layer. Power BI connects to the analytical layer.
 
-The planned analytical model consists of a date dimension, a historical loan account dimension and separate fact tables for balances and transactions. Account history will be maintained through dbt snapshots. Since the source contains no account version timestamps, historical tracking will begin when the pipeline is first run.
+The analytical layer consists of a calendar, a current account dimension, a historical account dimension and two fact tables. Account history is maintained through a dbt snapshot.
 
 ## Raw data ingestion
 
@@ -40,10 +40,11 @@ From the project directory in PowerShell 7:
 ```powershell
 python scripts/load_raw.py --validate-only
 $env:PGPASSWORD = Read-Host "PostgreSQL password" -MaskInput
+$env:DBT_ENGINE_MANAGE_STATE = "0"
 dbt debug --profiles-dir config
 python scripts/load_raw.py
 python scripts/load_raw.py
-dbt build --profiles-dir config --select staging
+dbt build --profiles-dir config
 Remove-Item Env:PGPASSWORD
 ```
 
@@ -59,8 +60,30 @@ Literal NULL and empty strings become SQL NULL. Decimal commas become decimal po
 
 Tests cover source row counts, unique and required keys, account relationships, balance grain and agreement between account dates and date identifiers. Views do not persist duplicate rows on repeated execution.
 
-## Project status
+## Analytical layer
 
-The first raw load inserted 6,631 records. A second execution against unchanged sources reported zero inserts or updates. Database connectivity was verified on PostgreSQL 18 with dbt Core 1.12.7.
+| Model | Grain |
+| --- | --- |
+| dim_loan_account_identity | One current row per loan account |
+| dim_loan_account | One observed version of a loan account |
+| dim_date | One calendar day |
+| fct_loan_balance | One source balance record per account and reporting date |
+| fct_loan_transaction | One source transaction |
 
-The cleansed models are prepared. Their execution and tests are pending in the target database. Historical tracking, analytical models and reporting remain to be implemented.
+The analytical models are tables rebuilt from their dependencies. For the small proof-of-concept dataset, this is simpler than maintaining incremental fact models. The snapshot is persistent and must not be dropped during normal execution.
+
+Both facts retain their source identifiers and all cleansed columns. The account identifier links them to the current account dimension. The date dimension covers complete calendar years spanning all available source dates, including maturity dates.
+
+Amounts in SEK are used for portfolio-level reporting. Original currency amounts and signs are retained. Balances are point-in-time measures and must not be summed across dates. Product identifiers in the balance records are retained independently of the current account product.
+
+## Account history
+
+The snapshot uses the check strategy with the loan account identifier as its unique key. All cleansed attributes are checked for changes. A change closes the previous observed version and creates a new one. An unchanged account does not acquire another version.
+
+The historical dimension exposes the snapshot version key, validity timestamps and current flag. The source does not establish historical effective dates for account attributes. Existing facts predate the first snapshot; joining them to a supposed historical version would give a misleading impression of precision. Instead, the facts join to the stable account identifier in the current account dimension. Historical versions can be examined separately through that same identifier. Current account filters describe current attributes, not necessarily attributes at the transaction or balance date.
+
+## Verification
+
+The initial raw load inserted 6,631 records. A second load reported zero inserts or updates. PostgreSQL connectivity and the first cleansed build were verified on the development machine: all three models and all 19 data tests passed.
+
+The analytical tests check keys, relationships, date coverage, current account versions, non-overlapping validity periods and complete row reconciliation. Analytical execution, repeat execution and a controlled account-change test remain to be verified on the development machine.
